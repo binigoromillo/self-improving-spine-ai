@@ -3,47 +3,31 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
-/* ---------- clips ---------- */
-const CLIPS = [
-  { file: 'sim_transpedicular_T12',
-    title: 'Transpedicular access · simulation, T12 left',
-    text: 'A simulated roll-out in the physics-based operating room: survey, orientation of the needle onto the planned axis, and insertion into the vertebral body. The ground-truth panel is hidden from the agent. This replay comes from the model comparison and shows Claude Opus 5.5; all other experiments use Claude Fable 5.2.',
-    steps: [] },
-  { file: 'real_transpedicular_L2',
-    title: 'Transpedicular access · ex vivo, L2 right',
-    text: 'An 80-minute autonomous run condensed to ten steps, each shown at 2×. The robot cannot drive a needle through bone, so the needle stops at the skin, aligned with the planned path through the pedicle. Closing X-rays measure where it ended.',
+/* ---------- story video ---------- */
+// Segment start times (s) in assets/videos/story.mp4; steps are offsets inside the segment.
+const STORY = [
+  { t: 0, n: '1', title: 'Simulated practice', text: 'Transpedicular access, T12 left, in the simulated operating room.', steps: [] },
+  { t: 40.2, n: '2', title: 'Self-directed improvement', text: 'A second agent rewrites the harness: v0 → v1.', steps: [] },
+  { t: 43.9, n: '3', title: 'Real deployment · transpedicular access', text: 'Ex vivo, L2 right. The needle stops at the skin, aligned with the planned path through the pedicle.', off: 47.2,
     steps: [[0,'Initial survey: find L2 and the needle'],[4,'Centre the Loop-X on L2'],[8,'Lateral view: depth and needle height'],[16,'Needle calibration'],[25.5,'Oblique view of the pedicle'],[29.5,'Orient the needle'],[33.5,'Move the needle onto the plan'],[60.5,'Re-measure and correct'],[73,'Approach along the needle axis'],[91,'Closing views']] },
-  { file: 'real_tfesi_L2',
-    title: "Transforaminal epidural injection through Kambin's triangle · ex vivo, L2 right",
-    text: 'A two-hour autonomous run condensed to ten steps, each shown at 2×. The agent calibrates the needle with a test move, finds its own oblique working view, detects that the needle drifts in tissue, withdraws and re-aims.',
+  { t: 161.7, n: '3', title: 'Real deployment · transforaminal epidural injection', text: "Ex vivo, L2 right, through Kambin's triangle. The needle drifts in tissue; the agent withdraws and re-aims.", off: 161.3,
     steps: [[0,'Survey: centre the L2-L3 disc'],[10.5,'Needle calibration by a test move'],[20.5,'Squaring the disc, oblique working view'],[42,'Turning the needle onto the beam'],[51,'Carrying the needle over the target'],[63,'Fine aim: needle end-on'],[80,'Testing the advance direction in the air'],[94.5,'Skin entry and first checks'],[109.5,'Drift in tissue: withdraw and re-aim'],[127,'Final approach under AP and lateral']] },
 ];
 const video = $('#clip');
-function loadClip(i, play) {
-  const c = CLIPS[i];
-  video.poster = `assets/videos/${c.file}.jpg`;
-  video.src = `assets/videos/${c.file}.mp4`;
-  $('#clip-title').textContent = c.title;
-  $('#clip-text').textContent = c.text;
-  $('#clip-steps').innerHTML = c.steps.map(([t, s]) =>
-    `<li><button type="button" data-t="${t}"><time>${fmt(t)}</time><span>${s}</span></button></li>`).join('');
-  setRate(1);
-  if (play) video.play().catch(() => {});
-}
+$('#clip-steps').innerHTML = STORY.map(c =>
+  `<div class="chap"><button type="button" class="chap-head" data-t="${c.t}"><span class="num">${c.n}</span><span><b>${c.title}</b><small>${c.text}</small></span><time>${fmt(c.t)}</time></button>` +
+  (c.steps.length ? `<ol class="chapters">${c.steps.map(([t, s]) =>
+    `<li><button type="button" data-t="${(c.off + t + 0.5).toFixed(1)}"><time>${fmt(c.off + t)}</time><span>${s}</span></button></li>`).join('')}</ol>` : '') +
+  '</div>').join('');
 function setRate(r) {
   video.playbackRate = r;
   $$('.speed button').forEach(b => b.classList.toggle('on', +b.dataset.rate === r));
 }
-$$('[data-clip]').forEach(b => b.addEventListener('click', () => {
-  $$('[data-clip]').forEach(x => x.setAttribute('aria-selected', x === b));
-  loadClip(+b.dataset.clip, true);
-}));
 $$('.speed button').forEach(b => b.addEventListener('click', () => setRate(+b.dataset.rate)));
 $('#clip-steps').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   video.currentTime = +b.dataset.t; video.play().catch(() => {});
 });
-loadClip(0, false);
 
 /* ---------- real-world result tabs ---------- */
 $$('[data-res]').forEach(b => b.addEventListener('click', () => {
@@ -65,17 +49,17 @@ const IV = {
   kambin: { name: "Transforaminal injection (Kambin's triangle)", c: '#00b894' },
 };
 const SETS = {
-  main: { facts: [['Mean score', '0.62 → 0.81'], ['Failures', '2 → 0'], ['Improved', '7 of 14'], ['Worse', '1 of 14']],
+  main: { facts: [['Mean score', '0.62 → 0.81'], ['Failures', '2 → 0'], ['Improved', '7 of 14']],
           note: 'Seven cases improved, six were unchanged and one became worse. Both placements that failed with the initial harness were completed with the improved one.' },
-  va20: { facts: [['Mean score', '0.46 → 0.72'], ['Failures', '4 → 0'], ['Improved', '15 of 20'], ['Worse', '0 of 20']],
+  va20: { facts: [['Mean score', '0.46 → 0.72'], ['Failures', '4 → 0'], ['Improved', '15 of 20']],
           note: 'Mean paired difference +0.25 (95% CI +0.14 to +0.37; p < 0.001, exact paired sign-flip permutation test).' },
 };
-const svg = $('#slope'), tip = $('#tip');
+const tip = $('#tip');
 const W = 560, H = 400, X0 = 170, X1 = 400, Y0 = 350, Y1 = 30;
 const y = v => Y0 + (Y1 - Y0) * v;
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
 
-function draw(set) {
+function draw(set, svg = $('#slope'), mini = false) {
   const rows = DATA.filter(r => r[0] === set);
   let s = '';
   for (let v = 0; v <= 1.001; v += 0.2) {
@@ -109,6 +93,7 @@ function draw(set) {
   });
   labels.forEach(o => s += `<text x="${o.x}" y="${o.y + 5}" text-anchor="${o.a}" font-size="15" font-weight="700" fill="#1c1c1c">${o.t}</text>`);
   svg.innerHTML = s;
+  if (mini) return;
 
   $('#legend').innerHTML = ivs.map(k => `<span><i style="--c:${IV[k].c}"></i>${IV[k].name} (n = ${rows.filter(r => r[1] === k).length})</span>`).join('') +
     '<span style="color:#6b6b6b;font-size:13.5px">thick line: mean · ✕: failed placement</span>';
@@ -139,6 +124,7 @@ $$('[data-set]').forEach(b => b.addEventListener('click', () => {
   draw(b.dataset.set);
 }));
 draw('main');
+draw('main', $('#slope-mini'), true);
 
 /* ---------- lightbox, copy ---------- */
 const lb = $('#lightbox');

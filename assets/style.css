@@ -11,6 +11,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;font:17px/1.6 var(--sans);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
 img,video,svg{max-width:100%;display:block}
+img{height:auto}
 a{color:var(--blue)}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:-999px}
@@ -132,6 +133,7 @@ section:not(.alt) .card{background:var(--panel);border-color:transparent}
 .legend i{width:22px;height:4px;border-radius:2px;background:var(--c);position:relative}
 .legend i::after{content:"";position:absolute;left:6px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--c)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+dl.facts div:first-child{grid-column:1/-1}
 .facts div{background:var(--panel);border-radius:10px;padding:12px 14px}
 .facts dt{font-size:12.5px;color:var(--muted)}
 .facts dd{margin:2px 0 0;font-size:21px;font-weight:700;color:var(--ink)}
@@ -187,3 +189,39 @@ footer a{color:var(--muted)}
   .hero{padding-top:40px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* intro, result boxes, interventions */
+.claim{text-align:center!important;font-size:clamp(20px,2.6vw,30px)!important;font-weight:700;color:var(--ink)!important;letter-spacing:-.01em;margin-top:22px!important}
+.intro{padding:56px 0 72px;background:var(--panel)}
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.intro-grid h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.intro-grid p{margin:0;font-size:16.5px}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.rbox{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.rbox h3{font-size:22px;line-height:1.25;margin:0 0 8px}
+.rlabel{margin:0 0 12px}
+.rlabel .tag{font-size:12.5px;padding:4px 12px}
+.rbox svg{width:100%;height:auto;font-family:var(--sans);margin-top:4px}
+.rbox.real{display:flex;flex-direction:column;justify-content:center;border-top:5px solid var(--orange)}
+.rbox.real .rlabel{margin-bottom:auto}
+.rbox.real h3{font-size:clamp(26px,3.4vw,40px);margin:0 0 16px}
+.rbox.real p:last-child{margin:0 0 auto;color:var(--muted);max-width:26em}
+.huge{font-size:clamp(96px,15vw,190px);line-height:.95;letter-spacing:-.04em;color:var(--blue);display:block;margin-top:24px}
+.iv-statement{margin-top:64px}
+.iv-list{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.iv-list li{background:#fff;border-radius:var(--radius);border:1px solid var(--line);border-top:4px solid var(--c);padding:16px 20px}
+.iv-list b{display:block;color:var(--c);font-size:18px}
+.iv-list span{font-size:15px;color:var(--muted)}
+/* story chapters */
+.story{margin-top:22px;display:grid;gap:10px}
+.chap{background:var(--panel);border-radius:var(--radius);padding:6px}
+.chap-head{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;font:16px/1.35 var(--sans);color:var(--text);border-radius:10px}
+.chap-head:hover{background:#ecebe8}
+.chap-head .num{margin:0;flex-shrink:0}
+.chap-head b{display:block;color:var(--ink)}
+.chap-head small{font-size:14px;color:var(--muted)}
+.chap-head time{margin-left:auto;font:600 13px var(--mono);color:var(--blue)}
+.chap .chapters{margin:2px 6px 8px}
+.chap .chapters button{background:#fff}
+.chap .chapters button:hover{background:#ecebe8}
+@media (max-width:900px){.intro-grid,.results,.iv-list{grid-template-columns:1fr}}
