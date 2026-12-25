@@ -154,9 +154,13 @@ function selectRun(tr) {
   $('#run-title').textContent = `${panel.dataset.name} · specimen ${tr.dataset.spec}, ${cells[0].textContent}`;
   $('#run-facts').innerHTML = `<span class="${ok ? 'ok' : 'no'}">${ok ? '✓ clinical success' : '✕ not a clinical success'}</span>`;
   const box = $('#run-tiles');
-  box.classList.toggle('one', tiles.length === 1);
-  box.innerHTML = tiles.map(([f, w, h, cap], i) =>
-    `<figure style="animation-delay:${i * 60}ms"><img loading="lazy" width="${w}" height="${h}" src="assets/runs/${f}" alt="${cap}"><figcaption>${cap}</figcaption></figure>`).join('');
+  const kind = f => /_(x\d+|lat|enf)\./.test(f) ? 'X-rays' : /_ct\./.test(f) ? 'CT slices' : /_(r\d+|3d\w+)\./.test(f) ? 'Renders' : 'Scores';
+  let i = 0;
+  box.innerHTML = ['X-rays', 'CT slices', 'Renders', 'Scores'].map(g => {
+    const ts = tiles.filter(t => kind(t[0]) === g);
+    return ts.length ? `<div class="run-group"><h5>${g}</h5><div class="run-row">` + ts.map(([f, w, h, cap]) =>
+      `<figure style="animation-delay:${i++ * 60}ms"><img loading="lazy" width="${w}" height="${h}" src="assets/runs/${f}" alt="${cap}"><figcaption>${cap}</figcaption></figure>`).join('') + '</div></div>' : '';
+  }).join('');
   const note = NOTES[key] || (key.startsWith('va') ? NOTES.va : '');
   $('#run-note').textContent = note; $('#run-note').hidden = !note;
 }
