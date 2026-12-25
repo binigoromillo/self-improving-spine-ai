@@ -59,9 +59,9 @@
 <section id="intro">
   <h2><span class="sn">1</span>Introduction</h2>
   <div class="prose">
-    <p>Autonomous surgery could let one clinician supervise several procedures at once. But today's AI requires vast datasets of human demonstrations to learn from, and these are impractical, unsafe, and sometimes impossible to collect.</p>
-    <p>Instead of imitating humans, we let a general-purpose AI agent build and improve a harness of procedural instructions and tools by analyzing practice runs previously performed in simulation.</p>
-    <p>As a result, the self-improved agentic system transfers from simulation to real robots without any adaptation (zero-shot) and successfully completes needle-based X-ray-guided interventions on <i>ex vivo</i> human specimens.</p>
+    <p>Healthcare systems face a growing shortage of specialized providers, and autonomous surgery could let one clinician supervise several procedures at once. But it has not yet had its breakthrough moment: today's AI learns from vast amounts of human demonstrations of successes, failures, and recoveries, and in surgery these are difficult or impossible to collect.</p>
+    <p>We present a different way to develop autonomy. Instead of imitating humans, a general-purpose AI agent works through a harness of procedural instructions and tools that control both the X-ray imaging system and the surgical robot. The agent first practices the intervention in a physics-based simulation. A separate self-improvement agent then analyzes the recorded experience, identifies what limits the current strategy, and rewrites the instructions and tools.</p>
+    <p>Without any reconfiguration or adaptation, the self-improved system transfers from simulation to real robots. It completed three needle-based spine interventions on <i>ex vivo</i> human specimens (transforaminal epidural injection, facet joint injection, and transpedicular access) with a 91% success rate across 23 roll-outs, with no expert demonstrations and no real-world training data.</p>
     <p class="punch">… Fully autonomously.</p>
   </div>
 
