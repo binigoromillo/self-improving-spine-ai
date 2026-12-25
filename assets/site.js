@@ -32,6 +32,7 @@ $$('.build').forEach(b => {
   new IntersectionObserver((es, o) => es.forEach(e => {
     if (!e.isIntersecting) return;
     $$('.bc', b).forEach(c => { c.style.transitionDelay = at(+c.dataset.k) + 's'; c.classList.add('off'); });
+    setTimeout(() => b.classList.add('built'), reduced ? 0 : (at(7) + 0.8) * 1000);   // events can be enlarged once all are shown
     o.disconnect();
   }), { threshold: 0.5 }).observe(b);
 });
@@ -173,7 +174,8 @@ selectRun($('.res:not([hidden]) tbody tr'));
 /* ---------- lightbox, copy ---------- */
 const lb = $('#lightbox');
 document.addEventListener('click', e => {
-  const img = e.target.closest('.fig img'); if (!img) return;
+  const hot = e.target.closest('.hot');
+  const img = hot ? $('img', hot.closest('.build')) : e.target.closest('.fig img'); if (!img) return;
   $('img', lb).src = img.currentSrc || img.src; $('img', lb).alt = img.alt; lb.hidden = false;
 });
 lb.addEventListener('click', () => lb.hidden = true);

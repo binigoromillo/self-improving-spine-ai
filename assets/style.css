@@ -86,6 +86,11 @@ figure.narrow{max-width:760px!important}
 .bc.wipe{transform-origin:100% 50%;transition:transform 1.6s cubic-bezier(.5,0,.3,1)}
 .bc.off{opacity:0}
 .bc.wipe.off{opacity:1;transform:scaleX(0)}
+.hot{position:absolute;cursor:zoom-in;display:none;border-radius:6px}
+.build.built .hot{display:block}
+.zoom{position:absolute;z-index:3;pointer-events:none;border-radius:10px;background-image:url(figures/real_dep_fig.webp);background-repeat:no-repeat;
+  box-shadow:0 14px 44px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.08);opacity:0;transform:scale(.54);transition:transform .28s cubic-bezier(.3,0,.2,1),opacity .2s ease}
+.hot:hover+.zoom,.hot:focus-visible+.zoom{opacity:1;transform:none}
 
 /* interventions */
 .b{--c:var(--blue)}.o{--c:var(--orange)}.g{--c:var(--green)}
