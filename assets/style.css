@@ -79,6 +79,14 @@ figure.narrow{max-width:760px!important}
 .stat span{font-size:20px;font-weight:700;color:var(--ink);line-height:1.2;margin:10px 0 12px}
 .stat small{font-size:14.5px;color:var(--muted);line-height:1.5}
 
+/* figure that builds itself */
+.build{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
+.build img{border:0;border-radius:0}
+.bc{position:absolute;background:#fff;pointer-events:none;transition:opacity .7s ease}
+.bc.wipe{transform-origin:100% 50%;transition:transform 1.6s cubic-bezier(.5,0,.3,1)}
+.bc.off{opacity:0}
+.bc.wipe.off{opacity:1;transform:scaleX(0)}
+
 /* interventions */
 .b{--c:var(--blue)}.o{--c:var(--orange)}.g{--c:var(--green)}
 .iv-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:none}
@@ -185,4 +193,5 @@ footer a{color:var(--muted)}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
   .dots i{transform:none;transition:none}
+  .bc{display:none}
 }
