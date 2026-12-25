@@ -4,35 +4,21 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 /* ---------- story video ---------- */
-// Segment start times (s) in assets/videos/story.mp4; steps are offsets inside the segment.
-const STORY = [
-  { t: 0, n: '1', title: 'Simulated practice', text: 'Transpedicular access, T12 left, in the simulated operating room.', steps: [] },
-  { t: 40.2, n: '2', title: 'Self-directed improvement', text: 'A second agent rewrites the harness: v0 → v1.', steps: [] },
-  { t: 43.9, n: '3', title: 'Real deployment · transpedicular access', text: 'Ex vivo, L2 right. The needle stops at the skin, aligned with the planned path through the pedicle.', off: 47.2,
-    steps: [[0,'Initial survey: find L2 and the needle'],[4,'Centre the Loop-X on L2'],[8,'Lateral view: depth and needle height'],[16,'Needle calibration'],[25.5,'Oblique view of the pedicle'],[29.5,'Orient the needle'],[33.5,'Move the needle onto the plan'],[60.5,'Re-measure and correct'],[73,'Approach along the needle axis'],[91,'Closing views']] },
-  { t: 161.7, n: '3', title: 'Real deployment · transforaminal epidural injection', text: "Ex vivo, L2 right, through Kambin's triangle. The needle drifts in tissue; the agent withdraws and re-aims.", off: 161.3,
-    steps: [[0,'Survey: centre the L2-L3 disc'],[10.5,'Needle calibration by a test move'],[20.5,'Squaring the disc, oblique working view'],[42,'Turning the needle onto the beam'],[51,'Carrying the needle over the target'],[63,'Fine aim: needle end-on'],[80,'Testing the advance direction in the air'],[94.5,'Skin entry and first checks'],[109.5,'Drift in tissue: withdraw and re-aim'],[127,'Final approach under AP and lateral']] },
-];
 const video = $('#clip');
-$('#clip-steps').innerHTML = STORY.map(c =>
-  `<div class="chap"><button type="button" class="chap-head" data-t="${c.t}"><span class="num">${c.n}</span><span><b>${c.title}</b><small>${c.text}</small></span><time>${fmt(c.t)}</time></button>` +
-  (c.steps.length ? `<ol class="chapters">${c.steps.map(([t, s]) =>
-    `<li><button type="button" data-t="${(c.off + t + 0.5).toFixed(1)}"><time>${fmt(c.off + t)}</time><span>${s}</span></button></li>`).join('')}</ol>` : '') +
-  '</div>').join('');
 function setRate(r) {
   video.playbackRate = r;
   $$('.speed button').forEach(b => b.classList.toggle('on', +b.dataset.rate === r));
 }
 $$('.speed button').forEach(b => b.addEventListener('click', () => setRate(+b.dataset.rate)));
-$('#clip-steps').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  video.currentTime = +b.dataset.t; video.play().catch(() => {});
-});
 
 /* ---------- real-world result tabs ---------- */
 $$('[data-res]').forEach(b => b.addEventListener('click', () => {
   $$('[data-res]').forEach(x => x.setAttribute('aria-selected', x === b));
   $$('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== b.dataset.res);
+}));
+$$('[data-fig]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-fig]').forEach(x => x.setAttribute('aria-selected', x === b));
+  $$('[data-figpanel]').forEach(p => p.hidden = p.dataset.figpanel !== b.dataset.fig);
 }));
 $$('.dots').forEach(d => {
   const ok = +d.dataset.ok, n = +d.dataset.n;
@@ -44,22 +30,16 @@ $$('.dots').forEach(d => {
 // [set, intervention, case, level, side, failed_before, score_before, score_after]
 const DATA = [["main","va","103114","L1","left",0,0.74,0.722],["main","va","136409","L2","right",0,0.808,0.822],["main","va","102526","L3","left",0,0.568,0.767],["main","va","110085","L4","right",0,0.494,0.804],["main","va","107190","L5","left",1,0.0,0.677],["main","fji","110628","L1","left",0,0.799,1.0],["main","fji","113546","L2","left",0,1.0,1.0],["main","fji","115423","L3","left",0,1.0,0.523],["main","fji","101367","L4","right",1,0.0,0.194],["main","fji","107708","L5","right",0,0.307,1.0],["main","kambin","188887","L1","right",0,1.0,1.0],["main","kambin","105318","L2","right",0,1.0,1.0],["main","kambin","106012","L3","left",0,1.0,0.971],["main","kambin","112092","L4","right",0,0.023,0.804],["va20","va","103114","L1","left",0,0.74,0.722],["va20","va","106991","L1","left",0,0.643,0.746],["va20","va","111165","L1","left",0,0.596,0.592],["va20","va","115002","L1","right",0,0.678,0.797],["va20","va","100733","L2","right",0,0.561,0.778],["va20","va","109462","L2","right",0,0.644,0.892],["va20","va","116504","L2","left",0,0.632,0.785],["va20","va","136409","L2","right",0,0.808,0.822],["va20","va","102526","L3","left",0,0.568,0.767],["va20","va","110378","L3","left",0,0.668,0.833],["va20","va","112915","L3","right",1,0.0,0.844],["va20","va","114599","L3","left",0,0.517,0.581],["va20","va","104130","L4","left",0,0.347,0.371],["va20","va","110085","L4","right",0,0.494,0.804],["va20","va","112559","L4","left",0,0.527,0.723],["va20","va","115167","L4","right",0,0.624,0.76],["va20","va","107190","L5","left",1,0.0,0.677],["va20","va","112116","L5","right",0,0.233,0.645],["va20","va","122236","L5","left",1,0.0,0.575],["va20","va","183563","L5","left",1,0.0,0.608]];
 const IV = {
-  va: { name: 'Transpedicular access', c: '#257de0' },
+  kambin: { name: 'Transforaminal epidural injection', c: '#00b894' },
   fji: { name: 'Facet joint injection', c: '#f47230' },
-  kambin: { name: "Transforaminal injection (Kambin's triangle)", c: '#00b894' },
+  va: { name: 'Transpedicular access', c: '#257de0' },
 };
-const SETS = {
-  main: { facts: [['Mean score', '0.62 → 0.81'], ['Failures', '2 → 0'], ['Improved', '7 of 14']],
-          note: 'Seven cases improved, six were unchanged and one became worse. Both placements that failed with the initial harness were completed with the improved one.' },
-  va20: { facts: [['Mean score', '0.46 → 0.72'], ['Failures', '4 → 0'], ['Improved', '15 of 20']],
-          note: 'Mean paired difference +0.25 (95% CI +0.14 to +0.37; p < 0.001, exact paired sign-flip permutation test).' },
-};
-const tip = $('#tip');
+const ORDER = ['kambin', 'fji', 'va'];
 const W = 560, H = 400, X0 = 170, X1 = 400, Y0 = 350, Y1 = 30;
 const y = v => Y0 + (Y1 - Y0) * v;
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
 
-function draw(set, svg = $('#slope'), mini = false) {
+function draw(set, svg) {
   const rows = DATA.filter(r => r[0] === set);
   let s = '';
   for (let v = 0; v <= 1.001; v += 0.2) {
@@ -78,7 +58,7 @@ function draw(set, svg = $('#slope'), mini = false) {
          `<line x1="${X0}" y1="${yb}" x2="${X1}" y2="${ya}" stroke="${c}" stroke-width="1.6"/>` +
          start + `<circle cx="${X1}" cy="${ya}" r="3.6" fill="${c}"/></g>`;
   });
-  const ivs = [...new Set(rows.map(r => r[1]))];
+  const ivs = ORDER.filter(k => rows.some(r => r[1] === k));
   const labels = [];
   ivs.forEach(k => {
     const rr = rows.filter(r => r[1] === k), b = mean(rr.map(r => r[6])), a = mean(rr.map(r => r[7])), c = IV[k].c;
@@ -93,38 +73,8 @@ function draw(set, svg = $('#slope'), mini = false) {
   });
   labels.forEach(o => s += `<text x="${o.x}" y="${o.y + 5}" text-anchor="${o.a}" font-size="15" font-weight="700" fill="#1c1c1c">${o.t}</text>`);
   svg.innerHTML = s;
-  if (mini) return;
-
-  $('#legend').innerHTML = ivs.map(k => `<span><i style="--c:${IV[k].c}"></i>${IV[k].name} (n = ${rows.filter(r => r[1] === k).length})</span>`).join('') +
-    '<span style="color:#6b6b6b;font-size:13.5px">thick line: mean · ✕: failed placement</span>';
-  $('#facts').innerHTML = SETS[set].facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-  $('#chart-note').textContent = SETS[set].note;
-
-  const cases = $$('.case', svg);
-  const show = g => {
-    const r = rows[+g.dataset.i];
-    cases.forEach(x => x.setAttribute('opacity', x === g ? 1 : .18));
-    const d = r[7] - r[6];
-    tip.innerHTML = `<b>${IV[r[1]].name}</b><br>${r[3]} ${r[4]}, case ${r[2]}<br>${r[5] ? 'failed' : r[6].toFixed(2)} → ${r[7].toFixed(2)} (${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(2)})`;
-    tip.hidden = false;
-    const box = svg.getBoundingClientRect(), k = box.width / W;
-    tip.style.left = ((X0 + X1) / 2) * k + 'px';
-    tip.style.top = Math.max(70, y(Math.max(r[6], r[7])) * k) + 'px';
-  };
-  const hide = () => { cases.forEach(x => x.setAttribute('opacity', .5)); tip.hidden = true; };
-  cases.forEach(g => {
-    g.addEventListener('pointerenter', () => show(g));
-    g.addEventListener('pointerleave', hide);
-    g.addEventListener('focus', () => show(g));
-    g.addEventListener('blur', hide);
-  });
 }
-$$('[data-set]').forEach(b => b.addEventListener('click', () => {
-  $$('[data-set]').forEach(x => x.setAttribute('aria-selected', x === b));
-  draw(b.dataset.set);
-}));
-draw('main');
-draw('main', $('#slope-mini'), true);
+draw('main', $('#slope-mini'));
 
 /* ---------- lightbox, copy ---------- */
 const lb = $('#lightbox');
