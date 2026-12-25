@@ -210,11 +210,12 @@ footer a{color:var(--muted)}
 .rphotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:auto 0 0;flex:1;min-height:220px}
 .rphotos img{width:100%;height:100%;min-height:0;aspect-ratio:1;object-fit:cover;object-position:50% 55%;border-radius:10px}
 .rphotos img.needle{object-position:60% 38%}
-.logos{display:flex;justify-content:center;align-items:center;gap:36px;flex-wrap:wrap;margin:0 0 28px}
+.logos{display:flex;justify-content:center;align-items:center;gap:44px;flex-wrap:wrap;margin:0 0 28px}
 .logos img{width:auto}
 .logos .jhu{height:76px}
-.logos .arcade{height:54px;border-radius:8px}
-@media (max-width:560px){.rhead{flex-direction:column;align-items:flex-start;gap:8px}.logos .jhu{height:60px}.logos .arcade{height:42px}}
+.logos .jhm{height:88px}
+.logos .arcade{height:54px}
+@media (max-width:560px){.rhead{flex-direction:column;align-items:flex-start;gap:8px}.logos{gap:22px}.logos .jhu{height:56px}.logos .jhm{height:64px}.logos .arcade{height:40px}}
 .iv-statement{margin-top:64px}
 .iv-list{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .iv-list li{background:#fff;border-radius:var(--radius);border:1px solid var(--line);border-top:4px solid var(--c);padding:16px 20px}
