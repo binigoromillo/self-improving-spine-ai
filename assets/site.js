@@ -1,86 +1,170 @@
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- story video ---------- */
-const video = $('#clip');
-function setRate(r) {
-  video.playbackRate = r;
-  $$('.speed button').forEach(b => b.classList.toggle('on', +b.dataset.rate === r));
+/* ---------- index: highlight the section in view ---------- */
+const links = $$('.toc a');
+const secs = links.map(a => $(a.getAttribute('href')));
+function spy() {
+  const y = innerHeight * 0.35;
+  let k = -1;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) k = i; });
+  links.forEach((a, i) => a.classList.toggle('on', i === k));
 }
-$$('.speed button').forEach(b => b.addEventListener('click', () => setRate(+b.dataset.rate)));
+addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
 
-/* ---------- real-world result tabs ---------- */
-$$('[data-res]').forEach(b => b.addEventListener('click', () => {
-  $$('[data-res]').forEach(x => x.setAttribute('aria-selected', x === b));
-  $$('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== b.dataset.res);
-}));
+/* ---------- figures appear when reached ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0.15 });
+$$('.reveal').forEach(el => io.observe(el));
+$$('.dots').forEach(d => {
+  const ok = +d.dataset.ok, n = +d.dataset.n;
+  d.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < ok ? '' : 'miss'}" style="transition-delay:${0.25 + i * 0.07}s"></i>`).join('');
+  d.setAttribute('aria-label', `${ok} of ${n} successful`);
+});
+
+/* ---------- approach: the pipeline figure builds itself and plays the roll-outs ---------- */
+const stage = $('#stage'), fig = $('.stage-fig'), label = $('#stage-label');
+const skipBtn = $('#stage-skip'), replayBtn = $('#stage-replay'), chips = $$('.chips button');
+const covers = $$('.cv');
+// rect: the screenshot inside the figure (fractions of the figure); src: the part of the video frame that sits on it
+const CLIPS = {
+  sim:  { v: $('#v-sim'),  rect: [0.0216, 0.154, 0.201, 0.583], src: [0.19, 0.0, 0.64, 1.0],     text: 'Simulation · transpedicular access, T12' },
+  real: { v: $('#v-real'), rect: [0.702, 0.132, 0.877, 0.586],  src: [0.0104, 0.0556, 0.2917, 0.944], text: 'Real system · transpedicular access, L2 · 2×' },
+};
+const VW = (16 / 9) / (2400 / 1245), VX = (1 - VW) / 2;       // video box inside the stage, in stage widths
+function geometry({ rect: [X0, Y0, X1, Y1], src: [u0, v0, u1, v1] }) {
+  const s = Math.max((X1 - X0) / ((u1 - u0) * VW), (Y1 - Y0) / (v1 - v0));
+  const Xc = (X0 + X1) / 2, Yc = (Y0 + Y1) / 2, uc = (u0 + u1) / 2, vc = (v0 + v1) / 2;
+  const tx = Xc - VX - s * uc * VW, ty = Yc - s * vc;          // ty in stage heights
+  const pc = x => (Math.max(0, x) * 100).toFixed(3) + '%';
+  const l = (X0 - VX - tx) / s / VW, r = 1 - (X1 - VX - tx) / s / VW, t = (Y0 - ty) / s, b = 1 - (Y1 - ty) / s;
+  const k = 1 / s;
+  return {
+    small: `translate(${(tx / VW * 100).toFixed(3)}%,${(ty * 100).toFixed(3)}%) scale(${s.toFixed(4)})`,
+    clip: `inset(${pc(t)} ${pc(r)} ${pc(b)} ${pc(l)})`,
+    zoom: `translate(${((0.5 - k * Xc) * 100).toFixed(3)}%,${((0.5 - k * Yc) * 100).toFixed(3)}%) scale(${k.toFixed(4)})`,
+  };
+}
+let token = 0, current = null, skip = null;
+const alive = t => t === token;
+const wait = (ms, t) => new Promise(r => setTimeout(r, reduced ? 0 : ms)).then(() => { if (!alive(t)) throw 0; });
+const show = (n, on = true) => covers.forEach(c => { if (+c.dataset.s <= n) c.classList.toggle('off', on); });
+const step = n => chips.forEach(c => c.classList.toggle('on', +c.dataset.step === n));
+
+function resetStage(revealed) {
+  stage.classList.add('jump');
+  covers.forEach(c => c.classList.toggle('off', +c.dataset.s <= revealed));
+  fig.style.transform = ''; fig.style.opacity = '';
+  Object.values(CLIPS).forEach(c => { c.v.pause(); c.v.classList.remove('show'); c.v.style.transform = ''; c.v.style.clipPath = ''; });
+  stage.dataset.state = 'idle'; label.hidden = true; skipBtn.hidden = true; current = null;
+  void stage.offsetWidth; stage.classList.remove('jump');
+}
+async function playClip(c, t) {
+  const g = geometry(c), v = c.v;
+  if (v.readyState < 2) {
+    v.preload = 'auto'; v.load();
+    await new Promise(r => { v.addEventListener('loadeddata', r, { once: true }); setTimeout(r, 6000); });
+    if (!alive(t)) throw 0;
+  }
+  try { v.currentTime = 0; } catch (e) {}
+  stage.classList.add('jump');
+  v.style.transform = g.small; v.style.clipPath = g.clip;
+  void stage.offsetWidth; stage.classList.remove('jump');
+  v.classList.add('show'); current = c;
+  await wait(650, t);
+  v.style.transform = 'none'; v.style.clipPath = 'inset(0 0 0 0)';
+  fig.style.transform = g.zoom; fig.style.opacity = 0; stage.dataset.state = 'clip';
+  await wait(1350, t);
+  label.textContent = c.text; label.hidden = false; skipBtn.hidden = false;
+  await new Promise(r => {
+    skip = r; v.addEventListener('ended', r, { once: true });
+    v.play().catch(() => setTimeout(r, 1500));
+  });
+  skip = null; v.pause(); if (!alive(t)) throw 0;
+  label.hidden = true; skipBtn.hidden = true;
+  v.style.transform = g.small; v.style.clipPath = g.clip;
+  fig.style.transform = ''; fig.style.opacity = ''; stage.dataset.state = 'idle';
+  await wait(1350, t);
+  v.classList.remove('show'); current = null;
+  await wait(500, t);
+}
+async function run(from = 1) {
+  const t = ++token; if (skip) skip();
+  resetStage(from === 1 ? 0 : from === 2 ? 2 : 4);
+  replayBtn.textContent = 'Restart';
+  try {
+    if (from <= 1) {
+      step(1); await wait(300, t); show(1); await wait(1100, t); show(2); await wait(1400, t);
+      await playClip(CLIPS.sim, t);
+    }
+    if (from <= 2) { step(2); show(3); await wait(1900, t); show(4); await wait(2600, t); }
+    step(3); show(5); await wait(1100, t); show(6); await wait(1400, t);
+    await playClip(CLIPS.real, t);
+    step(0); replayBtn.textContent = 'Replay';
+  } catch (e) { /* superseded by another run */ }
+}
+chips.forEach(c => c.addEventListener('click', () => run(+c.dataset.step)));
+replayBtn.addEventListener('click', () => run(1));
+skipBtn.addEventListener('click', () => skip && skip());
+Object.values(CLIPS).forEach(c => c.v.addEventListener('click', () => { if (current === c && skip) c.v.paused ? c.v.play() : c.v.pause(); }));
+if (reduced) { resetStage(6); }
+else {
+  let started = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && e.intersectionRatio >= 0.55 && !started) { started = true; run(1); }
+    if (current && skip) e.isIntersecting ? current.v.play().catch(() => {}) : current.v.pause();
+  }), { threshold: [0, 0.55] }).observe(stage);
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (e.isIntersecting) { CLIPS.sim.v.preload = 'auto'; CLIPS.sim.v.load(); o.disconnect(); }
+  }), { rootMargin: '800px' }).observe(stage);
+}
+
+/* ---------- simulation figure tabs ---------- */
 $$('[data-fig]').forEach(b => b.addEventListener('click', () => {
   $$('[data-fig]').forEach(x => x.setAttribute('aria-selected', x === b));
   $$('[data-figpanel]').forEach(p => p.hidden = p.dataset.figpanel !== b.dataset.fig);
 }));
-$$('.dots').forEach(d => {
-  const ok = +d.dataset.ok, n = +d.dataset.n;
-  d.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < ok ? '' : 'miss'}"></i>`).join('');
-  d.setAttribute('aria-label', `${ok} of ${n} successful`);
-});
 
-/* ---------- paired slope chart ---------- */
-// [set, intervention, case, level, side, failed_before, score_before, score_after]
-const DATA = [["main","va","103114","L1","left",0,0.74,0.722],["main","va","136409","L2","right",0,0.808,0.822],["main","va","102526","L3","left",0,0.568,0.767],["main","va","110085","L4","right",0,0.494,0.804],["main","va","107190","L5","left",1,0.0,0.677],["main","fji","110628","L1","left",0,0.799,1.0],["main","fji","113546","L2","left",0,1.0,1.0],["main","fji","115423","L3","left",0,1.0,0.523],["main","fji","101367","L4","right",1,0.0,0.194],["main","fji","107708","L5","right",0,0.307,1.0],["main","kambin","188887","L1","right",0,1.0,1.0],["main","kambin","105318","L2","right",0,1.0,1.0],["main","kambin","106012","L3","left",0,1.0,0.971],["main","kambin","112092","L4","right",0,0.023,0.804],["va20","va","103114","L1","left",0,0.74,0.722],["va20","va","106991","L1","left",0,0.643,0.746],["va20","va","111165","L1","left",0,0.596,0.592],["va20","va","115002","L1","right",0,0.678,0.797],["va20","va","100733","L2","right",0,0.561,0.778],["va20","va","109462","L2","right",0,0.644,0.892],["va20","va","116504","L2","left",0,0.632,0.785],["va20","va","136409","L2","right",0,0.808,0.822],["va20","va","102526","L3","left",0,0.568,0.767],["va20","va","110378","L3","left",0,0.668,0.833],["va20","va","112915","L3","right",1,0.0,0.844],["va20","va","114599","L3","left",0,0.517,0.581],["va20","va","104130","L4","left",0,0.347,0.371],["va20","va","110085","L4","right",0,0.494,0.804],["va20","va","112559","L4","left",0,0.527,0.723],["va20","va","115167","L4","right",0,0.624,0.76],["va20","va","107190","L5","left",1,0.0,0.677],["va20","va","112116","L5","right",0,0.233,0.645],["va20","va","122236","L5","left",1,0.0,0.575],["va20","va","183563","L5","left",1,0.0,0.608]];
-const IV = {
-  kambin: { name: 'Transforaminal epidural injection', c: '#00b894' },
-  fji: { name: 'Facet joint injection', c: '#f47230' },
-  va: { name: 'Transpedicular access', c: '#257de0' },
+/* ---------- real-world results: tabs and one roll-out per row ---------- */
+// run -> [file, width, height, caption]
+const RUNS = {"tfesi_s3_L1":[["tfesi_s3_L1_x0.webp",560,560,"Anteroposterior X-ray"],["tfesi_s3_L1_x1.webp",560,560,"Lateral X-ray"],["tfesi_s3_L1_ct.webp",1131,560,"CT after the run, axial slice at the needle tip"],["tfesi_s3_L1_r0.webp",547,560,"3D render, needle in red, Kambin's triangle in green"],["tfesi_s3_L1_r1.webp",547,560,"3D render, needle in red, Kambin's triangle in green, seen from above"]],"tfesi_s3_L2":[["tfesi_s3_L2_x0.webp",560,560,"Anteroposterior X-ray"],["tfesi_s3_L2_x1.webp",560,560,"Lateral X-ray"],["tfesi_s3_L2_ct.webp",1132,560,"CT after the run, axial slice at the needle tip"],["tfesi_s3_L2_r0.webp",547,560,"3D render, needle in red, Kambin's triangle in green"],["tfesi_s3_L2_r1.webp",547,560,"3D render, needle in red, Kambin's triangle in green, seen from above"]],"tfesi_s3_L3":[["tfesi_s3_L3_x0.webp",560,560,"Anteroposterior X-ray"],["tfesi_s3_L3_x1.webp",560,560,"Lateral X-ray"],["tfesi_s3_L3_ct.webp",1132,560,"CT after the run, axial slice at the needle tip"],["tfesi_s3_L3_r0.webp",547,560,"3D render, needle in red, Kambin's triangle in green"],["tfesi_s3_L3_r1.webp",547,560,"3D render, needle in red, Kambin's triangle in green, seen from above"]],"tfesi_s4_T12":[["tfesi_s4_T12_x0.webp",560,560,"Anteroposterior X-ray"],["tfesi_s4_T12_x1.webp",560,560,"Lateral X-ray"],["tfesi_s4_T12_ct.webp",757,346,"CT after the run, axial slice at the needle tip"],["tfesi_s4_T12_r0.webp",547,560,"3D render, needle in red, Kambin's triangle in green"],["tfesi_s4_T12_r1.webp",547,560,"3D render, needle in red, Kambin's triangle in green, seen from above"]],"tfesi_s4_L1":[["tfesi_s4_L1_x0.webp",560,560,"Anteroposterior X-ray"],["tfesi_s4_L1_x1.webp",560,560,"Lateral X-ray"],["tfesi_s4_L1_ct.webp",938,480,"CT after the run, axial slice at the needle tip"],["tfesi_s4_L1_r0.webp",547,560,"3D render, needle in red, Kambin's triangle in green"],["tfesi_s4_L1_r1.webp",547,560,"3D render, needle in red, Kambin's triangle in green, seen from above"]],"tfesi_s4_L2":[["tfesi_s4_L2_x0.webp",560,560,"Anteroposterior X-ray"],["tfesi_s4_L2_x1.webp",560,560,"Lateral X-ray"],["tfesi_s4_L2_r0.webp",547,560,"3D render, needle in red, Kambin's triangle in green"],["tfesi_s4_L2_r1.webp",547,560,"3D render, needle in red, Kambin's triangle in green, seen from above"]],"tfesi_s4_L3":[["tfesi_s4_L3_x0.webp",560,560,"Anteroposterior X-ray"],["tfesi_s4_L3_x1.webp",560,560,"Lateral X-ray"],["tfesi_s4_L3_ct.webp",994,480,"CT after the run, axial slice at the needle tip"],["tfesi_s4_L3_r0.webp",547,560,"3D render, needle in red, Kambin's triangle in green"],["tfesi_s4_L3_r1.webp",547,560,"3D render, needle in red, Kambin's triangle in green, seen from above"]],"fji_s3_L1":[["fji_s3_L1_x0.webp",560,560,"Anteroposterior X-ray"],["fji_s3_L1_x1.webp",560,560,"Oblique X-ray, 26°"],["fji_s3_L1_x2.webp",560,560,"Lateral X-ray"],["fji_s3_L1_ct.webp",1136,560,"CT after the run, axial slice at the needle tip"],["fji_s3_L1_r0.webp",547,560,"3D render, needle in red, facet surfaces in orange"],["fji_s3_L1_r1.webp",547,560,"3D render, needle in red, facet surfaces in orange, seen from above"]],"fji_s3_L2":[["fji_s3_L2_x0.webp",560,560,"Anteroposterior X-ray"],["fji_s3_L2_x1.webp",560,560,"Oblique X-ray, 17°"],["fji_s3_L2_x2.webp",560,560,"Oblique X-ray, 35°"],["fji_s3_L2_x3.webp",560,560,"Lateral X-ray"],["fji_s3_L2_ct.webp",1129,560,"CT after the run, axial slice at the needle tip"],["fji_s3_L2_r0.webp",547,560,"3D render, needle in red, facet surfaces in orange"],["fji_s3_L2_r1.webp",547,560,"3D render, needle in red, facet surfaces in orange, seen from above"]],"fji_s3_L3":[["fji_s3_L3_x0.webp",560,560,"Oblique X-ray, 20°"],["fji_s3_L3_x1.webp",560,560,"Oblique X-ray, 40°"],["fji_s3_L3_x2.webp",560,560,"Lateral X-ray"],["fji_s3_L3_ct.webp",1135,560,"CT after the run, axial slice at the needle tip"],["fji_s3_L3_r0.webp",559,560,"3D render, needle in red"],["fji_s3_L3_r1.webp",559,560,"3D render, needle in red, seen from above"]],"fji_s3_L1left":[["fji_s3_L1left_x0.webp",560,560,"Lateral X-ray"],["fji_s3_L1left_ct.webp",1087,530,"CT after the run, axial slice at the needle tip"],["fji_s3_L1left_r0.webp",559,560,"3D render, needle in red"],["fji_s3_L1left_r1.webp",559,560,"3D render, needle in red, seen from above"]],"fji_s3_L2left":[["fji_s3_L2left_x0.webp",560,560,"Anteroposterior X-ray"],["fji_s3_L2left_x1.webp",560,560,"Oblique X-ray, 10°"],["fji_s3_L2left_x2.webp",560,560,"Lateral X-ray"],["fji_s3_L2left_ct.webp",1087,530,"CT after the run, axial slice at the needle tip"],["fji_s3_L2left_r0.webp",559,560,"3D render, needle in red"],["fji_s3_L2left_r1.webp",559,560,"3D render, needle in red, seen from above"]],"fji_s4_T12":[["fji_s4_T12_x0.webp",560,560,"Anteroposterior X-ray"],["fji_s4_T12_x1.webp",560,560,"Oblique X-ray, 20°"],["fji_s4_T12_x2.webp",560,560,"Oblique X-ray, 37°"],["fji_s4_T12_x3.webp",560,560,"Lateral X-ray"],["fji_s4_T12_ct.webp",986,480,"CT after the run, axial slice at the needle tip"],["fji_s4_T12_r0.webp",559,560,"3D render, needle in red"],["fji_s4_T12_r1.webp",559,560,"3D render, needle in red, seen from above"]],"fji_s4_L1":[["fji_s4_L1_x0.webp",560,560,"Anteroposterior X-ray"],["fji_s4_L1_x1.webp",560,560,"Oblique X-ray, 22°"],["fji_s4_L1_x2.webp",560,560,"Oblique X-ray, 40°"],["fji_s4_L1_x3.webp",560,560,"Lateral X-ray"],["fji_s4_L1_ct.webp",968,496,"CT after the run, axial slice at the needle tip"],["fji_s4_L1_r0.webp",559,560,"3D render, needle in red"],["fji_s4_L1_r1.webp",559,560,"3D render, needle in red, seen from above"]],"va_s1_L1":[["va_s1_L1.webp",1112,620,"Pedicle clearance and tip placement of the needle line extended into the vertebra"]],"va_s1_L2":[["va_s1_L2.webp",1112,620,"Pedicle clearance and tip placement of the needle line extended into the vertebra"]],"va_s1_L3":[["va_s1_L3.webp",1112,620,"Pedicle clearance and tip placement of the needle line extended into the vertebra"]],"va_s1_L4":[["va_s1_L4.webp",1112,620,"Pedicle clearance and tip placement of the needle line extended into the vertebra"]],"va_s2_L1":[["va_s2_L1.webp",1112,620,"Pedicle clearance and tip placement of the needle line extended into the vertebra"]],"va_s2_L2":[["va_s2_L2.webp",1112,620,"Pedicle clearance and tip placement of the needle line extended into the vertebra"]],"va_s2_L3":[["va_s2_L3.webp",1112,620,"Pedicle clearance and tip placement of the needle line extended into the vertebra"]],"va_s2_L4":[["va_s2_L4.webp",1112,620,"Pedicle clearance and tip placement of the needle line extended into the vertebra"]],"va_s2_T12":[["va_s2_T12.webp",1112,620,"Pedicle clearance and tip placement of the needle line extended into the vertebra"]]};
+const NOTES = {
+  tfesi_s4_L2: 'No CT was taken after this run; the needle was triangulated from the X-rays of the run.',
+  va: 'The robot cannot drive a needle through bone, so the needle stops at the skin and both scores are computed on its line extended into the vertebra.',
 };
-const ORDER = ['kambin', 'fji', 'va'];
-const W = 560, H = 400, X0 = 170, X1 = 400, Y0 = 350, Y1 = 30;
-const y = v => Y0 + (Y1 - Y0) * v;
-const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
-
-function draw(set, svg) {
-  const rows = DATA.filter(r => r[0] === set);
-  let s = '';
-  for (let v = 0; v <= 1.001; v += 0.2) {
-    s += `<line x1="70" x2="${W - 60}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e2df"/>` +
-         `<text x="58" y="${y(v) + 5}" text-anchor="end" font-size="14" fill="#6b6b6b">${v.toFixed(1)}</text>`;
-  }
-  s += `<text x="${X0}" y="${H - 14}" text-anchor="middle" font-size="15" fill="#6b6b6b">before</text>` +
-       `<text x="${X1}" y="${H - 14}" text-anchor="middle" font-size="15" fill="#6b6b6b">after</text>`;
-  rows.forEach((r, i) => {
-    const c = IV[r[1]].c, yb = y(r[6]), ya = y(r[7]);
-    const start = r[5]
-      ? `<path d="M${X0 - 5} ${yb - 5}l10 10m0 -10l-10 10" stroke="${c}" stroke-width="2.2" fill="none"/>`
-      : `<circle cx="${X0}" cy="${yb}" r="3.6" fill="${c}"/>`;
-    s += `<g class="case" data-i="${i}" opacity=".5" tabindex="0">` +
-         `<line x1="${X0}" y1="${yb}" x2="${X1}" y2="${ya}" stroke="transparent" stroke-width="14"/>` +
-         `<line x1="${X0}" y1="${yb}" x2="${X1}" y2="${ya}" stroke="${c}" stroke-width="1.6"/>` +
-         start + `<circle cx="${X1}" cy="${ya}" r="3.6" fill="${c}"/></g>`;
-  });
-  const ivs = ORDER.filter(k => rows.some(r => r[1] === k));
-  const labels = [];
-  ivs.forEach(k => {
-    const rr = rows.filter(r => r[1] === k), b = mean(rr.map(r => r[6])), a = mean(rr.map(r => r[7])), c = IV[k].c;
-    s += `<g pointer-events="none"><line x1="${X0}" y1="${y(b)}" x2="${X1}" y2="${y(a)}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>` +
-         `<circle cx="${X0}" cy="${y(b)}" r="8" fill="${c}"/><circle cx="${X1}" cy="${y(a)}" r="8" fill="${c}"/></g>`;
-    labels.push({ x: X0 - 16, y: y(b), t: b.toFixed(2), a: 'end' }, { x: X1 + 16, y: y(a), t: a.toFixed(2), a: 'start' });
-  });
-  // keep mean labels from overlapping
-  ['end', 'start'].forEach(side => {
-    const l = labels.filter(o => o.a === side).sort((p, q) => p.y - q.y);
-    for (let i = 1; i < l.length; i++) if (l[i].y - l[i - 1].y < 18) l[i].y = l[i - 1].y + 18;
-  });
-  labels.forEach(o => s += `<text x="${o.x}" y="${o.y + 5}" text-anchor="${o.a}" font-size="15" font-weight="700" fill="#1c1c1c">${o.t}</text>`);
-  svg.innerHTML = s;
+function selectRun(tr) {
+  const panel = tr.closest('.res'), key = tr.dataset.run, tiles = RUNS[key] || [];
+  $$('tbody tr').forEach(x => x.classList.toggle('on', x === tr));
+  const cells = $$('td:not([rowspan])', tr), ok = !!$('.ok', tr);
+  $('#run-title').textContent = `${panel.dataset.name} · specimen ${tr.dataset.spec}, ${cells[0].textContent}`;
+  $('#run-facts').innerHTML = `<span class="${ok ? 'ok' : 'no'}">${ok ? '✓ clinical success' : '✕ not a clinical success'}</span>`;
+  const box = $('#run-tiles');
+  box.classList.toggle('one', tiles.length === 1);
+  box.innerHTML = tiles.map(([f, w, h, cap], i) =>
+    `<figure style="animation-delay:${i * 60}ms"><img loading="lazy" width="${w}" height="${h}" src="assets/runs/${f}" alt="${cap}"><figcaption>${cap}</figcaption></figure>`).join('');
+  const note = NOTES[key] || (key.startsWith('va') ? NOTES.va : '');
+  $('#run-note').textContent = note; $('#run-note').hidden = !note;
 }
-draw('main', $('#slope-mini'));
+$$('tbody tr[data-run]').forEach(tr => {
+  tr.addEventListener('click', () => selectRun(tr));
+  tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectRun(tr); } });
+});
+$$('[data-res]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-res]').forEach(x => x.setAttribute('aria-selected', x === b));
+  $$('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== b.dataset.res);
+  selectRun($(`[data-panel="${b.dataset.res}"] tbody tr`));
+}));
+selectRun($('.res:not([hidden]) tbody tr'));
 
 /* ---------- lightbox, copy ---------- */
 const lb = $('#lightbox');
-$$('.fig img').forEach(img => img.addEventListener('click', () => {
-  $('img', lb).src = img.src; $('img', lb).alt = img.alt; lb.hidden = false;
-}));
+document.addEventListener('click', e => {
+  const img = e.target.closest('.fig img'); if (!img) return;
+  $('img', lb).src = img.currentSrc || img.src; $('img', lb).alt = img.alt; lb.hidden = false;
+});
 lb.addEventListener('click', () => lb.hidden = true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
 $('#copy').addEventListener('click', e => {

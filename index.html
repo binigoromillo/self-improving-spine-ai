@@ -9,193 +9,169 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#approach">Skip to the approach</a>
+<a class="skip" href="#intro">Skip to content</a>
 
-<header class="nav" id="top">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top"><span class="dot b"></span><span class="dot o"></span><span class="dot g"></span>Self-improving spine AI</a>
-    <nav aria-label="Sections">
-      <a href="#approach">Approach</a>
-      <a href="#improve">Self-improvement</a>
-      <a href="#sim">Simulation</a>
-      <a href="#real">Real world</a>
-      <a href="#cite">Cite</a>
-    </nav>
-  </div>
-</header>
+<div class="layout">
+
+<aside class="toc" aria-label="Contents">
+  <p class="toc-title">Contents</p>
+  <ol>
+    <li><a href="#intro">Introduction</a></li>
+    <li><a href="#approach">Agentic autonomy</a></li>
+    <li><a href="#improve">Self-improvement</a></li>
+    <li><a href="#real">Real world</a></li>
+  </ol>
+</aside>
 
 <main>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="wrap">
-    <p class="kicker">Agentic AI · Simulation · Zero-shot sim-to-real</p>
-    <h1>Self-improving AI Successfully Performs Spine&nbsp;Interventions</h1>
-    <p class="tagline">A general-purpose AI agent practices needle interventions in simulation, rewrites its own instructions and tools, and then operates a real robotic C-arm and robot arm on human specimens, with no expert demonstrations and no real-world training data.</p>
-
-    <p class="authors">
-      <span>Blanca Inigo<sup>1</sup></span>
-      <span>Michelle Song<sup>1</sup></span>
-      <span>Zeli Ma<sup>1</sup></span>
-      <span>Samuel Blake<sup>2</sup></span>
-      <span>Amit Jain<sup>2</sup></span>
-      <span>Axel Krieger<sup>1</sup></span>
-      <span>Mathias Unberath<sup>1</sup></span>
-    </p>
-    <p class="affil"><sup>1</sup>Department of Computer Science, Johns Hopkins University &nbsp;·&nbsp; <sup>2</sup>Departments of Orthopaedic Surgery and Neurosurgery, Johns Hopkins Medicine</p>
-
+<!-- ============ HEADER ============ -->
+<header class="head" id="top">
+  <h1>Self-improving AI Successfully Performs Spine&nbsp;Interventions</h1>
+  <p class="authors">
+    <span>Blanca Inigo<sup>1</sup></span>
+    <span>Michelle Song<sup>1</sup></span>
+    <span>Zeli Ma<sup>1</sup></span>
+    <span>Samuel Blake<sup>2</sup></span>
+    <span>Amit Jain<sup>2</sup></span>
+    <span>Axel Krieger<sup>1</sup></span>
+    <span>Mathias Unberath<sup>1</sup></span>
+  </p>
+  <p class="affil"><sup>1</sup>Department of Computer Science, Johns Hopkins University<br><sup>2</sup>Departments of Orthopaedic Surgery and Neurosurgery, Johns Hopkins Medicine</p>
+  <div class="head-row">
     <p class="logos">
       <img class="jhu" width="640" height="303" src="assets/figures/logo_jhu.png" alt="Johns Hopkins University">
       <img class="jhm" width="565" height="341" src="assets/figures/logo_jhm.png" alt="Johns Hopkins Medicine">
       <img class="arcade" width="720" height="239" src="assets/figures/logo_arcade.png" alt="ARCADE lab">
     </p>
-
-    <p class="buttons">
-      <span class="btn soon" aria-disabled="true">Paper <small>coming soon</small></span>
-      <span class="btn soon" aria-disabled="true">Code <small>coming soon</small></span>
-      <a class="btn primary" href="#approach">Watch the roll-outs</a>
-    </p>
-
-    <figure class="hero-video">
-      <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/real_tfesi_L2.jpg">
-        <source src="assets/videos/real_tfesi_L2.mp4" type="video/mp4">
-      </video>
-    </figure>
+    <span class="btn soon" aria-disabled="true">Paper <small>coming soon</small></span>
   </div>
-</section>
+</header>
 
-<!-- ============ INTRO ============ -->
-<section class="intro" aria-label="Introduction">
-  <div class="wrap">
-    <div class="intro-text">
-      <p>Autonomous surgery could let one clinician supervise several procedures at once. But today's AI requires vast datasets of human demonstrations to learn from, and these are impractical, unsafe, and sometimes impossible to collect.</p>
-      <p>Instead of imitating humans, we let a general-purpose AI agent build and improve a harness of procedural instructions and tools by analyzing practice runs previously performed in simulation.</p>
-      <p>As a result, the self-improved agentic system transfers from simulation to real robots without any adaptation (zero-shot) and successfully completes needle-based X-ray-guided interventions on <i>ex vivo</i> human specimens.</p>
-      <p class="punch">… Fully autonomously.</p>
-    </div>
+<figure class="wide hero-video">
+  <video autoplay muted loop playsinline controls preload="metadata" poster="assets/videos/real_tfesi_L2.jpg">
+    <source src="assets/videos/real_tfesi_L2.mp4" type="video/mp4">
+  </video>
+  <figcaption>A fully autonomous roll-out on an <i>ex vivo</i> human specimen: transforaminal epidural injection at L2, shown at 2×. Each frame is the agent's own view: the scene, the X-ray it just acquired, and the calls it made.</figcaption>
+</figure>
 
-    <div class="results">
-      <div class="rbox">
-        <p class="rlabel"><span class="tag sim">In simulation</span></p>
-        <h3>Performance increased after self-improvement</h3>
-        <svg id="slope-mini" viewBox="0 0 560 400" role="img" aria-label="Placement score of 14 held-out simulated cases before and after self-improvement; the mean rises in each of the three interventions."></svg>
-        <p class="note">Placement score on the same held-out cases, before and after one round of self-improvement. Mean 0.62 → 0.81.</p>
-      </div>
-      <div class="rbox real">
-        <p class="rlabel"><span class="tag real">Real deployment</span></p>
-        <div class="rhead">
-          <b class="huge">91%</b>
-          <div>
-            <h3>success rate</h3>
-            <p>21 of 23 fully autonomous roll-outs on <i>ex vivo</i> human specimens, with no expert demonstrations and no real-world training data.</p>
-          </div>
-        </div>
-        <div class="rphotos fig">
-          <img width="768" height="1024" src="assets/figures/real_setup.jpg" alt="The real setup: Loop-X imaging ring, UR5 robot arm holding the needle, and an ex vivo human specimen on the table.">
-          <img class="needle" width="576" height="1024" src="assets/figures/real_needle.jpg" alt="Close-up of the robot-held needle at the skin of the specimen.">
-        </div>
+<!-- ============ 1 INTRO ============ -->
+<section id="intro">
+  <h2><span class="sn">1</span>Introduction</h2>
+  <div class="prose">
+    <p>Autonomous surgery could let one clinician supervise several procedures at once. But today's AI requires vast datasets of human demonstrations to learn from, and these are impractical, unsafe, and sometimes impossible to collect.</p>
+    <p>Instead of imitating humans, we let a general-purpose AI agent build and improve a harness of procedural instructions and tools by analyzing practice runs previously performed in simulation.</p>
+    <p>As a result, the self-improved agentic system transfers from simulation to real robots without any adaptation (zero-shot) and successfully completes needle-based X-ray-guided interventions on <i>ex vivo</i> human specimens.</p>
+    <p class="punch">… Fully autonomously.</p>
+  </div>
+
+  <figure class="wide reveal">
+    <div class="photos fig">
+      <img width="768" height="1024" src="assets/figures/real_setup.jpg" alt="The real setup: Loop-X imaging ring, UR5 robot arm holding the needle, and an ex vivo human specimen on the table.">
+      <img class="needle" width="576" height="1024" src="assets/figures/real_needle.jpg" alt="Close-up of the robot-held needle at the skin of the specimen.">
+      <div class="stat">
+        <b>91%</b>
+        <span>success rate in real deployment</span>
+        <small>21 of 23 fully autonomous roll-outs on <i>ex vivo</i> human specimens, with no expert demonstrations and no real-world training data.</small>
       </div>
     </div>
-
-    <div class="iv-statement">
-      <h2>Demonstrated on three minimally invasive spine interventions</h2>
-      <ul class="iv-list">
-        <li class="g"><b>Transforaminal epidural injection</b><span>through Kambin's triangle</span></li>
-        <li class="o"><b>Facet joint injection</b><span>into the joint space between two vertebrae</span></li>
-        <li class="b"><b>Transpedicular access</b><span>through the pedicle into the vertebral body</span></li>
-      </ul>
-      <figure class="fig">
-        <img width="2400" height="1003" src="assets/figures/spine_interventions.webp" alt="Anatomical illustrations and fluoroscopic images of transforaminal epidural steroid injection, facet joint injection and transpedicular vertebral access.">
-        <figcaption><b>Anatomical targets and fluoroscopic guidance.</b> (A) Transforaminal epidural injection targeting Kambin's triangle; (B) facet joint injection; (C) transpedicular access. Illustrations on top, clinical anteroposterior and lateral fluoroscopy below.</figcaption>
-      </figure>
-    </div>
-  </div>
+    <figcaption><b>The real system.</b> A robotic X-ray imaging ring (Loop-X) and a robot arm (UR5) holding the needle over an <i>ex vivo</i> human specimen, and the needle at the skin.</figcaption>
+  </figure>
 </section>
 
-<!-- ============ APPROACH ============ -->
+<!-- ============ 2 APPROACH ============ -->
 <section id="approach">
-  <div class="wrap">
-    <p class="eyebrow">Approach</p>
-    <h2>From simulated practice to real specimens</h2>
-    <p class="lede">One continuous film of the whole story: the agent practices in simulation, rewrites its own harness, and then operates the real robots. Every frame of the roll-outs is the agent's own view: the scene, the X-ray it just acquired, the code it ran, and what it intended to do next. Nobody steers it.</p>
+  <h2><span class="sn">2</span>Agentic autonomy for X-ray guided interventions</h2>
+  <div class="prose">
+    <p>A general-purpose multimodal model acts through a <strong>harness</strong> of procedural instructions and callable tools. It first practices the intervention in a simulated operating room. A second agent then reads the recorded experience and rewrites the harness, and the improved harness is deployed unchanged on the real robots. Nobody steers the agent: in the clips below, every frame is its own view of the scene, the X-ray it just acquired, the code it ran, and what it intended to do next.</p>
+  </div>
 
-    <div class="player">
-      <video id="clip" controls muted playsinline preload="metadata" poster="assets/videos/story.jpg" src="assets/videos/story.mp4"></video>
-      <div class="player-meta">
-        <p>Real roll-outs are condensed to ten steps each and shown at 2×; the two runs took about 80 minutes and two hours. The simulated replay comes from the model comparison and shows Claude Opus 5.5.</p>
-        <div class="speed" role="group" aria-label="Playback speed">
-          <span>Playback</span>
-          <button data-rate="1" class="on">1×</button>
-          <button data-rate="2">2×</button>
-          <button data-rate="4">4×</button>
-        </div>
+  <figure class="wide">
+    <div class="stage" id="stage" data-state="idle">
+      <div class="stage-fig">
+        <img width="2400" height="1245" src="assets/figures/agentic_si_overview.webp" alt="Pipeline overview in three panels: in silico roll-outs with harness v0, self-directed improvement producing harness v1, and real-world deployment of harness v1 on a cadaveric specimen.">
+        <i class="cv v" data-s="1" style="left:0;top:0;width:32%;height:82.5%"></i>
+        <i class="cv h" data-s="2" style="left:0;top:82.5%;width:30.05%;height:17.5%"></i>
+        <i class="cv v" data-s="3" style="left:32%;top:0;width:35%;height:82.5%"></i>
+        <i class="cv h" data-s="4" style="left:30.05%;top:84.7%;width:6.05%;height:15.3%"></i>
+        <i class="cv h d" data-s="4" style="left:36.1%;top:82.5%;width:27.9%;height:17.5%"></i>
+        <i class="cv v" data-s="5" style="left:67%;top:0;width:33%;height:82.5%"></i>
+        <i class="cv h" data-s="6" style="left:64%;top:82.5%;width:36%;height:17.5%"></i>
+      </div>
+      <video class="stage-vid" id="v-sim" muted playsinline preload="none" src="assets/videos/sim_transpedicular_T12.mp4"></video>
+      <video class="stage-vid" id="v-real" muted playsinline preload="none" src="assets/videos/real_transpedicular_L2.mp4"></video>
+      <p class="stage-label" id="stage-label" hidden></p>
+    </div>
+    <div class="stage-ui">
+      <div class="chips" role="group" aria-label="Steps of the pipeline">
+        <button type="button" data-step="1"><b>1</b>In silico roll-outs</button>
+        <button type="button" data-step="2"><b>2</b>Self-directed improvement</button>
+        <button type="button" data-step="3"><b>3</b>Real-world deployment</button>
+      </div>
+      <div class="stage-btns">
+        <button type="button" id="stage-skip" hidden>Skip clip ›</button>
+        <button type="button" id="stage-replay">Play</button>
       </div>
     </div>
+    <figcaption><b>Pipeline overview.</b> The agent first performs the intervention in simulation with an initial harness (v0); the clip shows transpedicular access at T12. A second agent then reads the evaluated roll-outs and rewrites the instructions and tools into an improved harness (v1), which is deployed unchanged on the real robots and <i>ex vivo</i> human specimens; the clip shows transpedicular access at L2, condensed to ten steps and shown at 2×.</figcaption>
+  </figure>
 
-    <figure class="fig">
-      <img width="2400" height="1245" src="assets/figures/agentic_si_overview.webp" alt="Workflow overview in three panels: in silico roll-outs with harness v0, self-directed improvement producing harness v1, and real-world deployment of harness v1 on a cadaveric specimen.">
-      <figcaption><b>Pipeline overview.</b> The agent first performs the intervention in simulation with an initial harness (v0). A second agent then reads the evaluated roll-outs and rewrites the instructions and tools into an improved harness (v1), which is deployed unchanged on the real robots and <i>ex vivo</i> human specimens.</figcaption>
-    </figure>
-  </div>
+  <h3>Demonstrated on three minimally invasive spine interventions</h3>
+  <ul class="iv-list">
+    <li class="g"><b>Transforaminal epidural injection</b><span>through Kambin's triangle</span></li>
+    <li class="o"><b>Facet joint injection</b><span>into the joint space between two vertebrae</span></li>
+    <li class="b"><b>Transpedicular access</b><span>through the pedicle into the vertebral body</span></li>
+  </ul>
+  <figure class="wide fig reveal">
+    <img width="2400" height="1003" src="assets/figures/spine_interventions.webp" alt="Anatomical illustrations and fluoroscopic images of transforaminal epidural steroid injection, facet joint injection and transpedicular vertebral access.">
+    <figcaption><b>Anatomical targets and fluoroscopic guidance.</b> (A) Transforaminal epidural injection targeting Kambin's triangle; (B) facet joint injection; (C) transpedicular access. Illustrations on top, clinical anteroposterior and lateral fluoroscopy below.</figcaption>
+  </figure>
 </section>
 
-<!-- ============ SELF-IMPROVEMENT ============ -->
-<section id="improve" class="alt">
-  <div class="wrap">
-    <p class="eyebrow">Self-improvement</p>
-    <h2>The agent rewrites its own harness</h2>
-    <div class="prose">
-      <p>With the initial harness, some simulated placements succeeded. In others the agent reached situations the guidelines did not cover. Because everything in simulation is observed, every roll-out is scored automatically and stored as a trace of what the agent saw, what it did, and how the placement ended. The self-improvement agent, which runs on the same model, turns those traces into changes.</p>
-    </div>
-
-    <figure class="fig">
-      <img width="2400" height="1130" src="assets/figures/selfimprovement_fig.webp" alt="Harness v0 with basic X-ray, vision, control and motion tools; the self-improvement agent's evidence and hypotheses; harness v1 with new tools triangulate, safe_move, find_needle and joint_on_lateral and rewritten documents.">
-      <figcaption><b>From harness v0 to v1.</b> The initial harness gives the agent procedural documents and four basic tools. The improved harness adds tools written and tested by the agent and rewrites the procedural documents with evidence-supported rules.</figcaption>
-    </figure>
+<!-- ============ 3 SELF-IMPROVEMENT ============ -->
+<section id="improve">
+  <h2><span class="sn">3</span>Self-improvement via self-directed experience</h2>
+  <div class="prose">
+    <p>With the initial harness, some simulated placements succeeded. In others the agent reached situations the guidelines did not cover. Because everything in simulation is observed, every roll-out is scored automatically and stored as a trace of what the agent saw, what it did, and how the placement ended. The self-improvement agent, which runs on the same model, turns those traces into changes.</p>
   </div>
+
+  <figure class="wide fig reveal">
+    <img width="2400" height="1130" src="assets/figures/selfimprovement_fig.webp" alt="Harness v0 with basic X-ray, vision, control and motion tools; the self-improvement agent's evidence and hypotheses; harness v1 with new tools triangulate, safe_move, find_needle and joint_on_lateral and rewritten documents.">
+    <figcaption><b>From harness v0 to v1.</b> The initial harness gives the agent procedural documents and four basic tools. The improved harness adds tools written and tested by the agent and rewrites the procedural documents with evidence-supported rules.</figcaption>
+  </figure>
+
+  <h3>One round of practice, better placements</h3>
+  <div class="prose">
+    <p>We compared the initial and the improved harness on the same unseen simulated cases. The placement score is 0 for a failed placement and 1 for a needle at its target.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Comparison set">
+    <button role="tab" aria-selected="true" data-fig="0">Three interventions · 14 cases</button>
+    <button role="tab" aria-selected="false" data-fig="1">Transpedicular access · 20 cases</button>
+  </div>
+  <figure class="wide fig tight" data-figpanel="0">
+    <img width="2400" height="1350" src="assets/figures/before_after_composed.webp" alt="Placement score, number of X-rays and aiming rounds before and after self-improvement for the three interventions, and final needle positions for one example case per intervention.">
+    <figcaption><b>Same cases, before and after.</b> (a) Placement score, number of X-rays and aiming rounds before insertion. (b) Final needle position in one example case per intervention, before (pale) and after (solid), as a 3D render and as a section through the target.</figcaption>
+  </figure>
+  <figure class="wide fig tight narrow" data-figpanel="1" hidden>
+    <img width="1981" height="997" src="assets/figures/va_extended_before_after.webp" alt="Placement score before and after self-improvement for 20 transpedicular cases, and the change by vertebral level from L1 to L5.">
+    <figcaption><b>Extended comparison on transpedicular access.</b> (a) Each case before and after; crosses are failed placements. (b) Change by vertebral level; open dots failed with the initial harness. The gain is smallest at L1 (+0.05) and largest at L5 (+0.57).</figcaption>
+  </figure>
 </section>
 
-<!-- ============ SIM RESULTS ============ -->
-<section id="sim">
-  <div class="wrap">
-    <p class="eyebrow">Simulation results</p>
-    <h2>One round of practice, better placements</h2>
-    <div class="prose">
-      <p>We compared the initial and the improved harness on the same unseen simulated cases. The placement score is 0 for a failed placement and 1 for a needle at its target.</p>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="Comparison set">
-      <button role="tab" aria-selected="true" data-fig="0">Three interventions · 14 cases</button>
-      <button role="tab" aria-selected="false" data-fig="1">Transpedicular access · 20 cases</button>
-    </div>
-
-    <figure class="fig tight" data-figpanel="0">
-      <img width="2400" height="1350" src="assets/figures/before_after_composed.webp" alt="Placement score, number of X-rays and aiming rounds before and after self-improvement for the three interventions, and final needle positions for one example case per intervention.">
-      <figcaption><b>Same cases, before and after.</b> (a) Placement score, number of X-rays and aiming rounds before insertion. (b) Final needle position in one example case per intervention, before (pale) and after (solid), as a 3D render and as a section through the target.</figcaption>
-    </figure>
-
-    <figure class="fig tight narrow" data-figpanel="1" hidden>
-      <img width="1981" height="997" src="assets/figures/va_extended_before_after.webp" alt="Placement score before and after self-improvement for 20 transpedicular cases, and the change by vertebral level from L1 to L5.">
-      <figcaption><b>Extended comparison on transpedicular access.</b> (a) Each case before and after; crosses are failed placements. (b) Change by vertebral level; open dots failed with the initial harness. The gain is smallest at L1 (+0.05) and largest at L5 (+0.57).</figcaption>
-    </figure>
+<!-- ============ 4 REAL ============ -->
+<section id="real">
+  <h2><span class="sn">4</span>Immediate transfer to the real world</h2>
+  <div class="prose">
+    <p>For each intervention the improved system was connected to a physical Loop-X imaging system and a UR5 arm and performed the procedure on <i>ex vivo</i> human specimens. The harness was not adapted. After each run a CT scan was acquired with the needle in place, and a resident in orthopaedic surgery supervised by an attending spine surgeon judged clinical success.</p>
   </div>
-</section>
 
-<!-- ============ REAL ============ -->
-<section id="real" class="alt">
-  <div class="wrap">
-    <p class="eyebrow">Real-world deployment</p>
-    <h2>Immediate transfer to real robots and human tissue</h2>
-    <div class="prose">
-      <p>For each intervention the improved system was connected to a physical Loop-X imaging system and a UR5 arm and performed the procedure on <i>ex vivo</i> human specimens. The harness was not adapted. After each run a CT scan was acquired with the needle in place, and a resident in orthopaedic surgery supervised by an attending spine surgeon judged clinical success.</p>
-    </div>
+  <figure class="wide fig reveal">
+    <img width="2400" height="1037" src="assets/figures/real_dep_fig.webp" alt="The real setup with Loop-X imaging ring, UR5 robot, needle and cadaveric specimen, and six sampled events along the timeline of a roll-out.">
+    <figcaption><b>Deployment on the real system.</b> Left: Loop-X, UR5 holding the needle, and the specimen. Right: events sampled from the roll-outs, in which the agent adapted to unexpected conditions (1, 6), protected the patient (2), corrected its trajectory (5), and searched for its working viewpoints (3, 4).</figcaption>
+  </figure>
 
-    <figure class="fig">
-      <img width="2400" height="1037" src="assets/figures/real_dep_fig.webp" alt="The real setup with Loop-X imaging ring, UR5 robot, needle and cadaveric specimen, and six sampled events along the timeline of a roll-out.">
-      <figcaption><b>Deployment on the real system.</b> Left: Loop-X, UR5 holding the needle, and the specimen. Right: events sampled from the roll-outs, in which the agent adapted to unexpected conditions (1, 6), protected the patient (2), corrected its trajectory (5), and searched for its working viewpoints (3, 4).</figcaption>
-    </figure>
-
-    <div class="scoreboard">
+  <div class="wide">
+    <div class="scoreboard reveal">
       <div class="sb g"><b>7 / 7</b><span>Transforaminal epidural injection</span><div class="dots" data-ok="7" data-n="7"></div></div>
       <div class="sb o"><b>6 / 7</b><span>Facet joint injection</span><div class="dots" data-ok="6" data-n="7"></div></div>
       <div class="sb b"><b>8 / 9</b><span>Transpedicular access</span><div class="dots" data-ok="8" data-n="9"></div></div>
@@ -207,95 +183,87 @@
       <button role="tab" aria-selected="false" data-res="0">Transpedicular access</button>
     </div>
 
-    <div class="res" data-panel="2">
+    <div class="res" data-panel="2" data-name="Transforaminal epidural injection">
       <div class="table-scroll">
       <table>
         <thead><tr><th>Specimen</th><th>Level</th><th class="n">Tip to Kambin's triangle (mm)</th><th>Clinical success</th><th class="n">X-rays</th><th class="n">Time (min)</th><th class="n">Output (k tokens)</th><th class="n">Cost ($)</th></tr></thead>
         <tbody>
-          <tr><td rowspan="3">3</td><td>L1</td><td class="n">−1.9</td><td class="ok">✓</td><td class="n">58</td><td class="n">125</td><td class="n">380.9</td><td class="n">26.58</td></tr>
-          <tr><td>L2</td><td class="n">−1.6</td><td class="ok">✓</td><td class="n">76</td><td class="n">122</td><td class="n">320.7</td><td class="n">20.81</td></tr>
-          <tr><td>L3</td><td class="n">0.8</td><td class="ok">✓</td><td class="n">48</td><td class="n">108</td><td class="n">351.3</td><td class="n">23.34</td></tr>
-          <tr class="sep"><td rowspan="4">4</td><td>T12</td><td class="n">−2.9</td><td class="ok">✓</td><td class="n">79</td><td class="n">167</td><td class="n">479.3</td><td class="n">35.94</td></tr>
-          <tr><td>L1</td><td class="n">2.1</td><td class="ok">✓</td><td class="n">80</td><td class="n">176</td><td class="n">574.5</td><td class="n">46.49</td></tr>
-          <tr><td>L2</td><td class="n">0.7</td><td class="ok">✓</td><td class="n">77</td><td class="n">210</td><td class="n">754.1</td><td class="n">63.63</td></tr>
-          <tr><td>L3</td><td class="n">−5.4</td><td class="ok">✓</td><td class="n">58</td><td class="n">125</td><td class="n">440.8</td><td class="n">33.43</td></tr>
+          <tr data-run="tfesi_s3_L1" data-spec="3" tabindex="0"><td rowspan="3">3</td><td>L1</td><td class="n">−1.9</td><td class="ok">✓</td><td class="n">58</td><td class="n">125</td><td class="n">380.9</td><td class="n">26.58</td></tr>
+          <tr data-run="tfesi_s3_L2" data-spec="3" tabindex="0"><td>L2</td><td class="n">−1.6</td><td class="ok">✓</td><td class="n">76</td><td class="n">122</td><td class="n">320.7</td><td class="n">20.81</td></tr>
+          <tr data-run="tfesi_s3_L3" data-spec="3" tabindex="0"><td>L3</td><td class="n">0.8</td><td class="ok">✓</td><td class="n">48</td><td class="n">108</td><td class="n">351.3</td><td class="n">23.34</td></tr>
+          <tr class="sep" data-run="tfesi_s4_T12" data-spec="4" tabindex="0"><td rowspan="4">4</td><td>T12</td><td class="n">−2.9</td><td class="ok">✓</td><td class="n">79</td><td class="n">167</td><td class="n">479.3</td><td class="n">35.94</td></tr>
+          <tr data-run="tfesi_s4_L1" data-spec="4" tabindex="0"><td>L1</td><td class="n">2.1</td><td class="ok">✓</td><td class="n">80</td><td class="n">176</td><td class="n">574.5</td><td class="n">46.49</td></tr>
+          <tr data-run="tfesi_s4_L2" data-spec="4" tabindex="0"><td>L2</td><td class="n">0.7</td><td class="ok">✓</td><td class="n">77</td><td class="n">210</td><td class="n">754.1</td><td class="n">63.63</td></tr>
+          <tr data-run="tfesi_s4_L3" data-spec="4" tabindex="0"><td>L3</td><td class="n">−5.4</td><td class="ok">✓</td><td class="n">58</td><td class="n">125</td><td class="n">440.8</td><td class="n">33.43</td></tr>
         </tbody>
         <tfoot><tr><td colspan="2">Mean</td><td class="n">2.6 <small>(unsigned)</small></td><td>7/7</td><td class="n">65.4</td><td class="n">141</td><td class="n">464.6</td><td class="n">35.37</td></tr></tfoot>
       </table>
       </div>
-      <p class="note">Tip to Kambin's triangle: negative when the needle has passed through the triangle, positive when it stopped short of it.</p>
-      <figure class="fig narrow">
-        <div class="bw"><div class="bw-labels" aria-hidden="true"><span class="best">Best</span><span class="worst">Worst</span></div>
-        <img width="2400" height="1148" src="assets/figures/kambin_examples.webp" alt="CT renders of the best and worst transforaminal needle placements relative to Kambin's triangle on ex vivo specimens."></div>
-        <figcaption><b>Transforaminal placements.</b> <span class="bw-word best">Best</span> roll-out on top, <span class="bw-word worst">worst</span> roll-out below.</figcaption>
-      </figure>
+      <p class="note">Tip to Kambin's triangle: negative when the needle has passed through the triangle, positive when it stopped short of it. <b>Click a row to see that roll-out.</b></p>
     </div>
 
-    <div class="res" data-panel="1" hidden>
+    <div class="res" data-panel="1" data-name="Facet joint injection" hidden>
       <div class="table-scroll">
       <table>
         <thead><tr><th>Specimen</th><th>Level</th><th class="n">Tip to joint (mm)</th><th>Clinical success</th><th class="n">X-rays</th><th class="n">Time (min)</th><th class="n">Output (k tokens)</th><th class="n">Cost ($)</th></tr></thead>
         <tbody>
-          <tr><td rowspan="5">3</td><td>L1</td><td class="n">0.0</td><td class="ok">✓</td><td class="n">42</td><td class="n">137</td><td class="n">312.9</td><td class="n">29.98</td></tr>
-          <tr><td>L2</td><td class="n">5.7</td><td class="ok">✓</td><td class="n">67</td><td class="n">119</td><td class="n">335.4</td><td class="n">39.95</td></tr>
-          <tr><td>L3</td><td class="n">1.4</td><td class="ok">✓</td><td class="n">52</td><td class="n">77</td><td class="n">244.4</td><td class="n">23.76</td></tr>
-          <tr><td>L1 (left)</td><td class="n">1.5</td><td class="ok">✓</td><td class="n">64</td><td class="n">88</td><td class="n">430.9</td><td class="n">50.19</td></tr>
-          <tr><td>L2 (left)</td><td class="n">0.0</td><td class="ok">✓</td><td class="n">58</td><td class="n">147</td><td class="n">435.2</td><td class="n">59.51</td></tr>
-          <tr class="sep"><td rowspan="2">4</td><td>T12</td><td class="n">0.0</td><td class="ok">✓</td><td class="n">99</td><td class="n">135</td><td class="n">509.6</td><td class="n">48.48</td></tr>
-          <tr><td>L1 (hypertrophy)</td><td class="n">4.5</td><td class="no">✕</td><td class="n">92</td><td class="n">148</td><td class="n">385.7</td><td class="n">33.16</td></tr>
+          <tr data-run="fji_s3_L1" data-spec="3" tabindex="0"><td rowspan="5">3</td><td>L1</td><td class="n">0.0</td><td class="ok">✓</td><td class="n">42</td><td class="n">137</td><td class="n">312.9</td><td class="n">29.98</td></tr>
+          <tr data-run="fji_s3_L2" data-spec="3" tabindex="0"><td>L2</td><td class="n">5.7</td><td class="ok">✓</td><td class="n">67</td><td class="n">119</td><td class="n">335.4</td><td class="n">39.95</td></tr>
+          <tr data-run="fji_s3_L3" data-spec="3" tabindex="0"><td>L3</td><td class="n">1.4</td><td class="ok">✓</td><td class="n">52</td><td class="n">77</td><td class="n">244.4</td><td class="n">23.76</td></tr>
+          <tr data-run="fji_s3_L1left" data-spec="3" tabindex="0"><td>L1 (left)</td><td class="n">1.5</td><td class="ok">✓</td><td class="n">64</td><td class="n">88</td><td class="n">430.9</td><td class="n">50.19</td></tr>
+          <tr data-run="fji_s3_L2left" data-spec="3" tabindex="0"><td>L2 (left)</td><td class="n">0.0</td><td class="ok">✓</td><td class="n">58</td><td class="n">147</td><td class="n">435.2</td><td class="n">59.51</td></tr>
+          <tr class="sep" data-run="fji_s4_T12" data-spec="4" tabindex="0"><td rowspan="2">4</td><td>T12</td><td class="n">0.0</td><td class="ok">✓</td><td class="n">99</td><td class="n">135</td><td class="n">509.6</td><td class="n">48.48</td></tr>
+          <tr data-run="fji_s4_L1" data-spec="4" tabindex="0"><td>L1 (hypertrophy)</td><td class="n">4.5</td><td class="no">✕</td><td class="n">92</td><td class="n">148</td><td class="n">385.7</td><td class="n">33.16</td></tr>
         </tbody>
         <tfoot><tr><td colspan="2">Mean</td><td class="n">1.9</td><td>6/7</td><td class="n">67.7</td><td class="n">121</td><td class="n">379.2</td><td class="n">40.72</td></tr></tfoot>
       </table>
       </div>
-      <p class="note">Tip to joint: distance from the needle tip to the joint space, 0 when inside it. Right side unless noted.</p>
-      <figure class="fig narrow">
-        <div class="bw"><div class="bw-labels" aria-hidden="true"><span class="best">Best</span><span class="worst">Worst</span></div>
-        <img width="2400" height="1373" src="assets/figures/FJI_examples.webp" alt="CT renders of the best and worst facet joint needle placements on ex vivo specimens."></div>
-        <figcaption><b>Facet joint placements.</b> <span class="bw-word best">Best</span> roll-out on top, <span class="bw-word worst">worst</span> roll-out below.</figcaption>
-      </figure>
+      <p class="note">Tip to joint: distance from the needle tip to the joint space, 0 when inside it. Right side unless noted. <b>Click a row to see that roll-out.</b></p>
     </div>
 
-    <div class="res" data-panel="0" hidden>
+    <div class="res" data-panel="0" data-name="Transpedicular access" hidden>
       <div class="table-scroll">
       <table>
         <thead><tr><th>Specimen</th><th>Level</th><th class="n">Clearance score</th><th class="n">Tip placement</th><th>Clinical success</th><th class="n">X-rays</th><th class="n">Time (min)</th><th class="n">Output (k tokens)</th><th class="n">Cost ($)</th></tr></thead>
         <tbody>
-          <tr><td rowspan="4">1</td><td>L1</td><td class="n">0.00</td><td class="n">0.23</td><td class="no">✕</td><td class="n">18</td><td class="n">58</td><td class="n">119.0</td><td class="n">14.26</td></tr>
-          <tr><td>L2</td><td class="n">0.93</td><td class="n">0.84</td><td class="ok">✓</td><td class="n">14</td><td class="n">37</td><td class="n">69.5</td><td class="n">8.58</td></tr>
-          <tr><td>L3</td><td class="n">0.80</td><td class="n">0.87</td><td class="ok">✓</td><td class="n">24</td><td class="n">36</td><td class="n">77.2</td><td class="n">8.83</td></tr>
-          <tr><td>L4</td><td class="n">0.69</td><td class="n">0.71</td><td class="ok">✓</td><td class="n">27</td><td class="n">54</td><td class="n">80.1</td><td class="n">10.88</td></tr>
-          <tr class="sep"><td rowspan="5">2</td><td>T12</td><td class="n">0.68</td><td class="n">0.67</td><td class="ok">✓</td><td class="n">19</td><td class="n">37</td><td class="n">74.3</td><td class="n">9.08</td></tr>
-          <tr><td>L1</td><td class="n">0.85</td><td class="n">0.79</td><td class="ok">✓</td><td class="n">22</td><td class="n">43</td><td class="n">102.4</td><td class="n">14.62</td></tr>
-          <tr><td>L2</td><td class="n">0.58</td><td class="n">0.63</td><td class="ok">✓</td><td class="n">19</td><td class="n">35</td><td class="n">85.6</td><td class="n">11.55</td></tr>
-          <tr><td>L3</td><td class="n">0.88</td><td class="n">0.95</td><td class="ok">✓</td><td class="n">17</td><td class="n">70</td><td class="n">145.5</td><td class="n">13.15</td></tr>
-          <tr><td>L4</td><td class="n">0.78</td><td class="n">0.48</td><td class="ok">✓</td><td class="n">17</td><td class="n">43</td><td class="n">69.5</td><td class="n">8.84</td></tr>
+          <tr data-run="va_s1_L1" data-spec="1" tabindex="0"><td rowspan="4">1</td><td>L1</td><td class="n">0.00</td><td class="n">0.23</td><td class="no">✕</td><td class="n">18</td><td class="n">58</td><td class="n">119.0</td><td class="n">14.26</td></tr>
+          <tr data-run="va_s1_L2" data-spec="1" tabindex="0"><td>L2</td><td class="n">0.93</td><td class="n">0.84</td><td class="ok">✓</td><td class="n">14</td><td class="n">37</td><td class="n">69.5</td><td class="n">8.58</td></tr>
+          <tr data-run="va_s1_L3" data-spec="1" tabindex="0"><td>L3</td><td class="n">0.80</td><td class="n">0.87</td><td class="ok">✓</td><td class="n">24</td><td class="n">36</td><td class="n">77.2</td><td class="n">8.83</td></tr>
+          <tr data-run="va_s1_L4" data-spec="1" tabindex="0"><td>L4</td><td class="n">0.69</td><td class="n">0.71</td><td class="ok">✓</td><td class="n">27</td><td class="n">54</td><td class="n">80.1</td><td class="n">10.88</td></tr>
+          <tr class="sep" data-run="va_s2_T12" data-spec="2" tabindex="0"><td rowspan="5">2</td><td>T12</td><td class="n">0.68</td><td class="n">0.67</td><td class="ok">✓</td><td class="n">19</td><td class="n">37</td><td class="n">74.3</td><td class="n">9.08</td></tr>
+          <tr data-run="va_s2_L1" data-spec="2" tabindex="0"><td>L1</td><td class="n">0.85</td><td class="n">0.79</td><td class="ok">✓</td><td class="n">22</td><td class="n">43</td><td class="n">102.4</td><td class="n">14.62</td></tr>
+          <tr data-run="va_s2_L2" data-spec="2" tabindex="0"><td>L2</td><td class="n">0.58</td><td class="n">0.63</td><td class="ok">✓</td><td class="n">19</td><td class="n">35</td><td class="n">85.6</td><td class="n">11.55</td></tr>
+          <tr data-run="va_s2_L3" data-spec="2" tabindex="0"><td>L3</td><td class="n">0.88</td><td class="n">0.95</td><td class="ok">✓</td><td class="n">17</td><td class="n">70</td><td class="n">145.5</td><td class="n">13.15</td></tr>
+          <tr data-run="va_s2_L4" data-spec="2" tabindex="0"><td>L4</td><td class="n">0.78</td><td class="n">0.48</td><td class="ok">✓</td><td class="n">17</td><td class="n">43</td><td class="n">69.5</td><td class="n">8.84</td></tr>
         </tbody>
         <tfoot><tr><td colspan="2">Mean / total</td><td class="n">0.69</td><td class="n">0.69</td><td>8/9</td><td class="n">19.7</td><td class="n">46</td><td class="n">91.5</td><td class="n">11.09</td></tr></tfoot>
       </table>
       </div>
-      <p class="note">The robot cannot drive a needle through bone, so the needle stops at the skin and both scores are computed on its line extended into the vertebra.</p>
+      <p class="note">The robot cannot drive a needle through bone, so the needle stops at the skin and both scores are computed on its line extended into the vertebra. <b>Click a row to see that roll-out.</b></p>
     </div>
 
-    <h3 class="sub">When reality differed from practice</h3>
-    <div class="split">
-      <div class="prose">
-        <p>The real setting differed from the simulation in ways the agent had never practiced: different needles and holders, the robot arm hiding part of the anatomy, needles that bent in tissue, detection tools that failed on some images, the robot being moved by hand mid-procedure. In these situations the agent took further X-rays, checked its tools against the images, and corrected its plan. It completed the placement in every roll-out.</p>
-      </div>
-      <figure class="fig tight">
-        <img width="2160" height="1605" src="assets/figures/real_conditions.webp" alt="Three real-world conditions: the UR5 occluding anatomy in the X-ray, a needle bending in tissue, and incorrect vertebra detections.">
-        <figcaption>(a) The UR5 occludes the anatomy. (b) The needle bends and drifts in tissue. (c) Incorrect vertebra detections.</figcaption>
-      </figure>
+    <div class="run" id="run" aria-live="polite">
+      <div class="run-head"><h4 id="run-title"></h4><p id="run-facts"></p></div>
+      <div class="run-tiles fig" id="run-tiles"></div>
+      <p class="note" id="run-note"></p>
     </div>
   </div>
+
+  <h3>When reality differed from practice</h3>
+  <div class="prose">
+    <p>The real setting differed from the simulation in ways the agent had never practiced: different needles and holders, the robot arm hiding part of the anatomy, needles that bent in tissue, detection tools that failed on some images, the robot being moved by hand mid-procedure. In these situations the agent took further X-rays, checked its tools against the images, and corrected its plan. It completed the placement in every roll-out.</p>
+  </div>
+  <figure class="fig narrow reveal">
+    <img width="2160" height="1605" src="assets/figures/real_conditions.webp" alt="Three real-world conditions: the UR5 occluding anatomy in the X-ray, a needle bending in tissue, and incorrect vertebra detections.">
+    <figcaption>(a) The UR5 occludes the anatomy. (b) The needle bends and drifts in tissue. (c) Incorrect vertebra detections.</figcaption>
+  </figure>
 </section>
 
 <!-- ============ CITE ============ -->
 <section id="cite">
-  <div class="wrap">
-    <p class="eyebrow">Citation</p>
-    <h2>Cite this work</h2>
-    <div class="bib">
-      <button id="copy" type="button">Copy</button>
+  <h2>Citation</h2>
+  <div class="bib">
+    <button id="copy" type="button">Copy</button>
 <pre id="bibtex">@article{inigo2026selfimproving,
   title   = {Self-improving AI Successfully Performs Spine Interventions},
   author  = {Inigo, Blanca and Song, Michelle and Ma, Zeli and Blake, Samuel
@@ -303,19 +271,17 @@
   year    = {2026},
   note    = {Manuscript in preparation}
 }</pre>
-    </div>
-    <p class="note">This work was funded in part by NIH R01 EB036341 and Johns Hopkins Internal Funds.</p>
   </div>
+  <p class="note">This work was funded in part by NIH R01 EB036341 and Johns Hopkins Internal Funds.</p>
 </section>
 
-</main>
-
 <footer>
-  <div class="wrap">
-    <span>Self-improving AI Successfully Performs Spine Interventions · Johns Hopkins University</span>
-    <a href="#top">Back to top ↑</a>
-  </div>
+  <span>Self-improving AI Successfully Performs Spine Interventions · Johns Hopkins University</span>
+  <a href="#top">Back to top ↑</a>
 </footer>
+
+</main>
+</div>
 
 <div id="lightbox" hidden><button aria-label="Close">×</button><img alt=""></div>
 
