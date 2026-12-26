@@ -37,103 +37,6 @@ $$('.build').forEach(b => {
   }), { threshold: 0.5 }).observe(b);
 });
 
-/* ---------- approach: the pipeline figure builds itself and plays the roll-outs ---------- */
-const stage = $('#stage'), fig = $('.stage-fig'), label = $('#stage-label');
-const skipBtn = $('#stage-skip'), replayBtn = $('#stage-replay'), chips = $$('.chips button');
-const covers = $$('.cv');
-// rect: the screenshot inside the figure (fractions of the figure); src: the part of the video frame that sits on it
-const CLIPS = {
-  sim:  { v: $('#v-sim'),  rect: [0.0216, 0.154, 0.201, 0.583], src: [0.19, 0.0, 0.64, 1.0],     text: 'Simulation · transpedicular access, T12' },
-  real: { v: $('#v-real'), rect: [0.702, 0.132, 0.877, 0.586],  src: [0.0104, 0.0556, 0.2917, 0.944], text: 'Real system · transpedicular access, L2 · 2×' },
-};
-const VW = (16 / 9) / (2400 / 1245), VX = (1 - VW) / 2;       // video box inside the stage, in stage widths
-function geometry({ rect: [X0, Y0, X1, Y1], src: [u0, v0, u1, v1] }) {
-  const s = Math.max((X1 - X0) / ((u1 - u0) * VW), (Y1 - Y0) / (v1 - v0));
-  const Xc = (X0 + X1) / 2, Yc = (Y0 + Y1) / 2, uc = (u0 + u1) / 2, vc = (v0 + v1) / 2;
-  const tx = Xc - VX - s * uc * VW, ty = Yc - s * vc;          // ty in stage heights
-  const pc = x => (Math.max(0, x) * 100).toFixed(3) + '%';
-  const l = (X0 - VX - tx) / s / VW, r = 1 - (X1 - VX - tx) / s / VW, t = (Y0 - ty) / s, b = 1 - (Y1 - ty) / s;
-  const k = 1 / s;
-  return {
-    small: `translate(${(tx / VW * 100).toFixed(3)}%,${(ty * 100).toFixed(3)}%) scale(${s.toFixed(4)})`,
-    clip: `inset(${pc(t)} ${pc(r)} ${pc(b)} ${pc(l)})`,
-    zoom: `translate(${((0.5 - k * Xc) * 100).toFixed(3)}%,${((0.5 - k * Yc) * 100).toFixed(3)}%) scale(${k.toFixed(4)})`,
-  };
-}
-let token = 0, current = null, skip = null;
-const alive = t => t === token;
-const wait = (ms, t) => new Promise(r => setTimeout(r, reduced ? 0 : ms)).then(() => { if (!alive(t)) throw 0; });
-const show = (n, on = true) => covers.forEach(c => { if (+c.dataset.s <= n) c.classList.toggle('off', on); });
-const step = n => chips.forEach(c => c.classList.toggle('on', +c.dataset.step === n));
-
-function resetStage(revealed) {
-  stage.classList.add('jump');
-  covers.forEach(c => c.classList.toggle('off', +c.dataset.s <= revealed));
-  fig.style.transform = ''; fig.style.opacity = '';
-  Object.values(CLIPS).forEach(c => { c.v.pause(); c.v.classList.remove('show'); c.v.style.transform = ''; c.v.style.clipPath = ''; });
-  stage.dataset.state = 'idle'; label.hidden = true; skipBtn.hidden = true; current = null;
-  void stage.offsetWidth; stage.classList.remove('jump');
-}
-async function playClip(c, t) {
-  const g = geometry(c), v = c.v;
-  if (v.readyState < 2) {
-    v.preload = 'auto'; v.load();
-    await new Promise(r => { v.addEventListener('loadeddata', r, { once: true }); setTimeout(r, 6000); });
-    if (!alive(t)) throw 0;
-  }
-  try { v.currentTime = 0; } catch (e) {}
-  stage.classList.add('jump');
-  v.style.transform = g.small; v.style.clipPath = g.clip;
-  void stage.offsetWidth; stage.classList.remove('jump');
-  v.classList.add('show'); current = c;
-  await wait(650, t);
-  v.style.transform = 'none'; v.style.clipPath = 'inset(0 0 0 0)';
-  fig.style.transform = g.zoom; fig.style.opacity = 0; stage.dataset.state = 'clip';
-  await wait(1350, t);
-  label.textContent = c.text; label.hidden = false; skipBtn.hidden = false;
-  await new Promise(r => {
-    skip = r; v.addEventListener('ended', r, { once: true });
-    v.play().catch(() => setTimeout(r, 1500));
-  });
-  skip = null; v.pause(); if (!alive(t)) throw 0;
-  label.hidden = true; skipBtn.hidden = true;
-  v.style.transform = g.small; v.style.clipPath = g.clip;
-  fig.style.transform = ''; fig.style.opacity = ''; stage.dataset.state = 'idle';
-  await wait(1350, t);
-  v.classList.remove('show'); current = null;
-  await wait(500, t);
-}
-async function run(from = 1) {
-  const t = ++token; if (skip) skip();
-  resetStage(from === 1 ? 0 : from === 2 ? 2 : 4);
-  replayBtn.textContent = 'Restart';
-  try {
-    if (from <= 1) {
-      step(1); await wait(300, t); show(1); await wait(1100, t); show(2); await wait(1400, t);
-      await playClip(CLIPS.sim, t);
-    }
-    if (from <= 2) { step(2); show(3); await wait(1900, t); show(4); await wait(2600, t); }
-    step(3); show(5); await wait(1100, t); show(6); await wait(1400, t);
-    await playClip(CLIPS.real, t);
-    step(0); replayBtn.textContent = 'Replay';
-  } catch (e) { /* superseded by another run */ }
-}
-chips.forEach(c => c.addEventListener('click', () => run(+c.dataset.step)));
-replayBtn.addEventListener('click', () => run(1));
-skipBtn.addEventListener('click', () => skip && skip());
-Object.values(CLIPS).forEach(c => c.v.addEventListener('click', () => { if (current === c && skip) c.v.paused ? c.v.play() : c.v.pause(); }));
-if (reduced) { resetStage(6); }
-else {
-  let started = false;
-  new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting && e.intersectionRatio >= 0.55 && !started) { started = true; run(1); }
-    if (current && skip) e.isIntersecting ? current.v.play().catch(() => {}) : current.v.pause();
-  }), { threshold: [0, 0.55] }).observe(stage);
-  new IntersectionObserver((es, o) => es.forEach(e => {
-    if (e.isIntersecting) { CLIPS.sim.v.preload = 'auto'; CLIPS.sim.v.load(); o.disconnect(); }
-  }), { rootMargin: '800px' }).observe(stage);
-}
-
 /* ---------- simulation figure tabs ---------- */
 $$('[data-fig]').forEach(b => b.addEventListener('click', () => {
   $$('[data-fig]').forEach(x => x.setAttribute('aria-selected', x === b));
@@ -183,14 +86,10 @@ document.addEventListener('click', e => {
   $('img', lb).src = img.currentSrc || img.src; $('img', lb).alt = img.alt; lb.hidden = false;
 });
 lb.addEventListener('click', () => lb.hidden = true);
-/* the film opens in an overlay; without JS the button is a plain link to the file */
-const fb = $('#filmbox'), film = $('video', fb), hero = $('.hero-clip video');
-const closeFilm = () => { if (fb.hidden) return; film.pause(); fb.hidden = true; hero.play().catch(() => {}); };
-$$('[data-film]').forEach(a => a.addEventListener('click', e => {
-  e.preventDefault(); fb.hidden = false; hero.pause(); film.play().catch(() => {}); $('button', fb).focus();
-}));
-fb.addEventListener('click', e => { if (e.target !== film) closeFilm(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { lb.hidden = true; closeFilm(); } });
+/* the film buttons jump to the film in section 2 and start it */
+const film = $('#film');
+$$('[data-film]').forEach(a => a.addEventListener('click', () => { film.play().catch(() => {}); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
 $('#copy').addEventListener('click', e => {
   navigator.clipboard.writeText($('#bibtex').textContent).then(() => {
     e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500);

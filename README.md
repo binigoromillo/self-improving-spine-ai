@@ -2,13 +2,14 @@
 
 Static, self-contained project page. No build step and no external dependencies.
 
-`assets/videos/film.mp4` is a smaller encode of `film/out/film.mp4`, and `real_tfesi_procedure.mp4`
-is the film's closing time-lapse (`film/cache/reels/here.mp4`). Re-export both after rebuilding the film.
+`assets/videos/film.mp4` is a smaller encode of `film/out/film.mp4`. `real_tfesi_hero.mp4` is the opening
+loop: the film's closing time-lapse with the working X-ray and the executed commands beside it
+(`python film/build.py --only hero`, then scale `film/out/scene_hero.mp4` to 1600 px wide).
 
 ```
 index.html            the page
 assets/style.css      styles, in the look of the film (serif titles, mono labels, square frames with corner marks)
-assets/site.js        index highlighting, approach animation, result tabs and per-run panels, lightbox, film overlay
+assets/site.js        index highlighting, figure reveals, result tabs and per-run panels, lightbox, film buttons
 assets/fonts/         Instrument Serif, IBM Plex Sans and IBM Plex Mono (subset WOFF2, SIL Open Font License)
 assets/figures/       paper figures (WebP, max 2400 px wide), logos, photos
 assets/runs/          result images for each real roll-out (shown when a table row is clicked)

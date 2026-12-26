@@ -6,7 +6,7 @@
 <title>Self-improving AI Successfully Performs Spine Interventions</title>
 <meta name="description" content="Agentic AI that practices spine interventions in simulation, rewrites its own harness, and transfers to real robots and ex vivo human specimens with no demonstrations and no real-world training data.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#intro">Skip to content</a>
@@ -45,7 +45,7 @@
       <img class="arcade" width="720" height="239" src="assets/figures/logo_arcade.png" alt="ARCADE lab">
     </p>
     <p class="btns">
-      <a class="btn play" data-film href="assets/videos/film.mp4">Watch the film <small>2:24</small></a>
+      <a class="btn play" data-film href="#film">Watch the film <small>2:24</small></a>
       <span class="btn soon" aria-disabled="true">Paper <small>coming soon</small></span>
     </p>
   </div>
@@ -53,16 +53,17 @@
 
 <div class="wide hero">
   <div class="hero-clip marks">
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/real_tfesi_procedure.jpg" aria-label="Time-lapse of the robot placing a needle in an ex vivo human specimen while the imaging ring turns around the table.">
-      <source src="assets/videos/real_tfesi_procedure.mp4" type="video/mp4">
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/real_tfesi_hero.jpg" aria-label="Time-lapse of the robot placing a needle in an ex vivo human specimen while the imaging ring turns around the table. Beside it, the X-ray the agent is working from and the commands it has executed.">
+      <source src="assets/videos/real_tfesi_hero.mp4" type="video/mp4">
     </video>
     <span class="chip">Real robot · <i>ex vivo</i> human specimen</span>
   </div>
   <div class="hero-side">
-    <p class="hero-line">Interventional autonomy <i>is here.</i></p>
-    <p class="label">Transforaminal epidural injection · L2</p>
-    <p class="hero-note">One fully autonomous roll-out from start to finish, as a time-lapse of the moments when the imaging ring or the needle moves. <b>No expert demonstrations and no real-world training data.</b></p>
-    <a class="btn play" data-film href="assets/videos/film.mp4">Watch the film <small>2:24</small></a>
+    <p class="hero-line">A fully autonomous approach <i>for robotic interventions.</i></p>
+    <div class="hero-meta">
+      <p class="label">Transforaminal epidural injection · L2</p>
+      <a class="btn play" data-film href="#film">Watch the film <small>2:24</small></a>
+    </div>
   </div>
 </div>
 
@@ -94,37 +95,19 @@
 <section id="approach">
   <h2><span class="sn">2</span>Agentic autonomy for X-ray guided interventions</h2>
   <div class="prose">
-    <p>A general-purpose multimodal model acts through a <strong>harness</strong> of procedural instructions and callable tools. It first practices the intervention in a simulated operating room. A second agent then reads the recorded experience and rewrites the harness, and the improved harness is deployed unchanged on the real robots. Nobody steers the agent: in the clips below, every frame is its own view of the scene, the X-ray it just acquired, the code it ran, and what it intended to do next.</p>
+    <p>A general-purpose multimodal model acts through a <strong>harness</strong> of procedural instructions and callable tools. It first practices the intervention in a simulated operating room. A second agent then reads the recorded experience and rewrites the harness, and the improved harness is deployed unchanged on the real robots. Nobody steers the agent. The film below walks through each step.</p>
   </div>
 
   <figure class="wide">
-    <div class="stage marks" id="stage" data-state="idle">
-      <div class="stage-fig">
-        <img width="2400" height="1245" src="assets/figures/agentic_si_overview.webp" alt="Pipeline overview in three panels: in silico roll-outs with harness v0, self-directed improvement producing harness v1, and real-world deployment of harness v1 on a cadaveric specimen.">
-        <i class="cv v" data-s="1" style="left:0;top:0;width:32%;height:82.5%"></i>
-        <i class="cv h" data-s="2" style="left:0;top:82.5%;width:30.05%;height:17.5%"></i>
-        <i class="cv v" data-s="3" style="left:32%;top:0;width:35%;height:82.5%"></i>
-        <i class="cv h" data-s="4" style="left:30.05%;top:84.7%;width:6.05%;height:15.3%"></i>
-        <i class="cv h d" data-s="4" style="left:36.1%;top:82.5%;width:27.9%;height:17.5%"></i>
-        <i class="cv v" data-s="5" style="left:67%;top:0;width:33%;height:82.5%"></i>
-        <i class="cv h" data-s="6" style="left:64%;top:82.5%;width:36%;height:17.5%"></i>
-      </div>
-      <video class="stage-vid" id="v-sim" muted playsinline preload="none" src="assets/videos/sim_transpedicular_T12.mp4"></video>
-      <video class="stage-vid" id="v-real" muted playsinline preload="none" src="assets/videos/real_transpedicular_L2.mp4"></video>
-      <p class="stage-label" id="stage-label" hidden></p>
+    <div class="film marks">
+      <video id="film" controls playsinline preload="none" poster="assets/videos/film.jpg" src="assets/videos/film.mp4"></video>
     </div>
-    <div class="stage-ui">
-      <div class="chips" role="group" aria-label="Steps of the pipeline">
-        <button type="button" data-step="1"><b>1</b>In silico roll-outs</button>
-        <button type="button" data-step="2"><b>2</b>Self-directed improvement</button>
-        <button type="button" data-step="3"><b>3</b>Real-world deployment</button>
-      </div>
-      <div class="stage-btns">
-        <button type="button" id="stage-skip" hidden>Skip clip ›</button>
-        <button type="button" id="stage-replay">Play</button>
-      </div>
-    </div>
-    <figcaption><b>Pipeline overview.</b> The agent first performs the intervention in simulation with an initial harness (v0); the clip shows transpedicular access at T12. A second agent then reads the evaluated roll-outs and rewrites the instructions and tools into an improved harness (v1), which is deployed unchanged on the real robots and <i>ex vivo</i> human specimens; the clip shows transpedicular access at L2, condensed to ten steps and shown at 2×.</figcaption>
+    <figcaption><b>The film.</b> The approach in two and a half minutes: real deployment, practice in simulation, self-improvement, and the results on <i>ex vivo</i> human specimens. With sound.</figcaption>
+  </figure>
+
+  <figure class="wide fig reveal">
+    <img width="2400" height="1245" src="assets/figures/agentic_si_overview.webp" alt="Pipeline overview in three panels: in silico roll-outs with harness v0, self-directed improvement producing harness v1, and real-world deployment of harness v1 on a cadaveric specimen.">
+    <figcaption><b>Pipeline overview.</b> The agent first performs the intervention in simulation with an initial harness (v0). A second agent then reads the evaluated roll-outs and rewrites the instructions and tools into an improved harness (v1), which is deployed unchanged on the real robots and <i>ex vivo</i> human specimens.</figcaption>
   </figure>
 
   <h3>Demonstrated on three minimally invasive spine interventions</h3>
@@ -315,8 +298,7 @@
 </div>
 
 <div id="lightbox" hidden><button aria-label="Close">×</button><img alt=""></div>
-<div id="filmbox" role="dialog" aria-modal="true" aria-label="Project film" hidden><button aria-label="Close">×</button><video controls playsinline preload="none" poster="assets/videos/film.jpg" src="assets/videos/film.mp4"></video></div>
 
-<script src="assets/site.js?v=8"></script>
+<script src="assets/site.js?v=9"></script>
 </body>
 </html>
