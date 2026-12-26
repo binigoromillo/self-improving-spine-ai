@@ -2,13 +2,18 @@
 
 Static, self-contained project page. No build step and no external dependencies.
 
+`assets/videos/film.mp4` is a smaller encode of `film/out/film.mp4`, and `real_tfesi_procedure.mp4`
+is the film's closing time-lapse (`film/cache/reels/here.mp4`). Re-export both after rebuilding the film.
+
 ```
 index.html            the page
-assets/style.css      styles (accent colours taken from the paper figures)
-assets/site.js        index highlighting, approach animation, result tabs and per-run panels, lightbox
+assets/style.css      styles, in the look of the film (serif titles, mono labels, square frames with corner marks)
+assets/site.js        index highlighting, approach animation, result tabs and per-run panels, lightbox, film overlay
+assets/fonts/         Instrument Serif, IBM Plex Sans and IBM Plex Mono (subset WOFF2, SIL Open Font License)
 assets/figures/       paper figures (WebP, max 2400 px wide), logos, photos
 assets/runs/          result images for each real roll-out (shown when a table row is clicked)
-assets/videos/        roll-out clips (H.264, 1600 px wide) and poster
+assets/videos/        the film (film.mp4), the opening time-lapse and the roll-out clips (H.264), with posters
+film/                 generator for the film; see film/README.md
 ```
 
 ## Preview locally

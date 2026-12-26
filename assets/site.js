@@ -183,7 +183,14 @@ document.addEventListener('click', e => {
   $('img', lb).src = img.currentSrc || img.src; $('img', lb).alt = img.alt; lb.hidden = false;
 });
 lb.addEventListener('click', () => lb.hidden = true);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
+/* the film opens in an overlay; without JS the button is a plain link to the file */
+const fb = $('#filmbox'), film = $('video', fb), hero = $('.hero-clip video');
+const closeFilm = () => { if (fb.hidden) return; film.pause(); fb.hidden = true; hero.play().catch(() => {}); };
+$$('[data-film]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); fb.hidden = false; hero.pause(); film.play().catch(() => {}); $('button', fb).focus();
+}));
+fb.addEventListener('click', e => { if (e.target !== film) closeFilm(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { lb.hidden = true; closeFilm(); } });
 $('#copy').addEventListener('click', e => {
   navigator.clipboard.writeText($('#bibtex').textContent).then(() => {
     e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500);

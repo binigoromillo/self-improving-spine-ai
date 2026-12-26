@@ -6,7 +6,7 @@
 <title>Self-improving AI Successfully Performs Spine Interventions</title>
 <meta name="description" content="Agentic AI that practices spine interventions in simulation, rewrites its own harness, and transfers to real robots and ex vivo human specimens with no demonstrations and no real-world training data.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#intro">Skip to content</a>
@@ -27,7 +27,7 @@
 
 <!-- ============ HEADER ============ -->
 <header class="head" id="top">
-  <h1>Self-improving AI Successfully Performs Spine&nbsp;Interventions</h1>
+  <h1>Self-improving AI Successfully Performs <i>Spine&nbsp;Interventions</i></h1>
   <p class="authors">
     <span>Blanca Inigo<sup>1</sup></span>
     <span>Michelle Song<sup>1</sup></span>
@@ -44,16 +44,27 @@
       <img class="jhm" width="565" height="341" src="assets/figures/logo_jhm.png" alt="Johns Hopkins Medicine">
       <img class="arcade" width="720" height="239" src="assets/figures/logo_arcade.png" alt="ARCADE lab">
     </p>
-    <span class="btn soon" aria-disabled="true">Paper <small>coming soon</small></span>
+    <p class="btns">
+      <a class="btn play" data-film href="assets/videos/film.mp4">Watch the film <small>2:24</small></a>
+      <span class="btn soon" aria-disabled="true">Paper <small>coming soon</small></span>
+    </p>
   </div>
 </header>
 
-<figure class="wide hero-video">
-  <video autoplay muted loop playsinline controls preload="metadata" poster="assets/videos/real_tfesi_L2.jpg">
-    <source src="assets/videos/real_tfesi_L2.mp4" type="video/mp4">
-  </video>
-  <figcaption>A fully autonomous roll-out on an <i>ex vivo</i> human specimen: transforaminal epidural injection at L2, shown at 2×. Each frame is the agent's own view: the scene, the X-ray it just acquired, and the calls it made.</figcaption>
-</figure>
+<div class="wide hero">
+  <div class="hero-clip marks">
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/real_tfesi_procedure.jpg" aria-label="Time-lapse of the robot placing a needle in an ex vivo human specimen while the imaging ring turns around the table.">
+      <source src="assets/videos/real_tfesi_procedure.mp4" type="video/mp4">
+    </video>
+    <span class="chip">Real robot · <i>ex vivo</i> human specimen</span>
+  </div>
+  <div class="hero-side">
+    <p class="hero-line">Interventional autonomy <i>is here.</i></p>
+    <p class="label">Transforaminal epidural injection · L2</p>
+    <p class="hero-note">One fully autonomous roll-out from start to finish, as a time-lapse of the moments when the imaging ring or the needle moves. <b>No expert demonstrations and no real-world training data.</b></p>
+    <a class="btn play" data-film href="assets/videos/film.mp4">Watch the film <small>2:24</small></a>
+  </div>
+</div>
 
 <!-- ============ 1 INTRO ============ -->
 <section id="intro">
@@ -87,7 +98,7 @@
   </div>
 
   <figure class="wide">
-    <div class="stage" id="stage" data-state="idle">
+    <div class="stage marks" id="stage" data-state="idle">
       <div class="stage-fig">
         <img width="2400" height="1245" src="assets/figures/agentic_si_overview.webp" alt="Pipeline overview in three panels: in silico roll-outs with harness v0, self-directed improvement producing harness v1, and real-world deployment of harness v1 on a cadaveric specimen.">
         <i class="cv v" data-s="1" style="left:0;top:0;width:32%;height:82.5%"></i>
@@ -166,7 +177,7 @@
   </div>
 
   <figure class="wide fig">
-    <div class="build" id="deploy-build">
+    <div class="build marks" id="deploy-build">
       <img width="2400" height="1037" src="assets/figures/real_dep_fig.webp" alt="The real setup with Loop-X imaging ring, UR5 robot, needle and cadaveric specimen, and six sampled events along the timeline of a roll-out.">
       <i class="bc" data-k="0" style="left:0%;top:0%;width:26.6%;height:100%"></i>
       <i class="bc wipe" data-k="1" style="left:26.6%;top:0%;width:1.8%;height:100%"></i>
@@ -262,7 +273,7 @@
       <p class="note">The robot cannot drive a needle through bone, so the needle stops at the skin and both scores are computed on its line extended into the vertebra. <b>Click a row to see that roll-out.</b></p>
     </div>
 
-    <div class="run" id="run" aria-live="polite">
+    <div class="run marks" id="run" aria-live="polite">
       <div class="run-head"><h4 id="run-title"></h4><p id="run-facts"></p></div>
       <div class="run-tiles fig" id="run-tiles"></div>
       <p class="note" id="run-note"></p>
@@ -282,7 +293,7 @@
 <!-- ============ CITE ============ -->
 <section id="cite">
   <h2>Citation</h2>
-  <div class="bib">
+  <div class="bib marks">
     <button id="copy" type="button">Copy</button>
 <pre id="bibtex">@article{inigo2026selfimproving,
   title   = {Self-improving AI Successfully Performs Spine Interventions},
@@ -304,7 +315,8 @@
 </div>
 
 <div id="lightbox" hidden><button aria-label="Close">×</button><img alt=""></div>
+<div id="filmbox" role="dialog" aria-modal="true" aria-label="Project film" hidden><button aria-label="Close">×</button><video controls playsinline preload="none" poster="assets/videos/film.jpg" src="assets/videos/film.mp4"></video></div>
 
-<script src="assets/site.js?v=7"></script>
+<script src="assets/site.js?v=8"></script>
 </body>
 </html>
