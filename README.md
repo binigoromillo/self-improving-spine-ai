@@ -29,4 +29,4 @@ python3 -m http.server 8000
 The page is marked `noindex` and the repo is private while the paper is unpublished.
 To go live: make the repo public, enable GitHub Pages (Settings → Pages → deploy from
 `main`, root), remove the `<meta name="robots">` line in `index.html`, and replace the
-"coming soon" Paper button with a link.
+"coming soon" Preprint button with a link.
