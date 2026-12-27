@@ -1,0 +1,546 @@
+{
+ "data_root": "/nfs/centipede/Blanca/agentic_spine_runs",
+ "clips": {
+  "sim": "self_improvement/paper_figures/latex/clips/rollout_clip_T12_left_human.mp4"
+ },
+ "url": "",
+ "title": [
+  "Self-improving AI",
+  "Successfully Performs Spine Interventions"
+ ],
+ "authors": [
+  "Blanca Inigo",
+  "Michelle Song",
+  "Zeli Ma",
+  "Samuel Blake",
+  "Amit Jain",
+  "Axel Krieger",
+  "Mathias Unberath"
+ ],
+ "affiliations": "Johns Hopkins University  \u00b7  Johns Hopkins Medicine",
+ "sim_before_after": {
+  "cases": 16,
+  "score": [
+   0.67,
+   0.83
+  ],
+  "failed": [
+   2,
+   0
+  ]
+ },
+ "harness_diff": [
+  "real/VA/spec1_112026_L2_right/system_prompt.md",
+  "real/VA/spec1_112826_L2_right_selfimprove/system_prompt.md"
+ ],
+ "interventions": [
+  {
+   "key": "tfesi",
+   "name": "Transforaminal epidural injection",
+   "short": "TFESI",
+   "colour": [
+    0,
+    168,
+    132
+   ],
+   "dir": "real/TFESI_KAMBIN",
+   "hero": "tfesi_s3_L2",
+   "runs": [
+    [
+     "tfesi_s3_L1",
+     "kambin_121226_L1_right",
+     1
+    ],
+    [
+     "tfesi_s3_L2",
+     "kambin_121226_L2_right",
+     1
+    ],
+    [
+     "tfesi_s3_L3",
+     "kambin_121226_L3_right",
+     1
+    ],
+    [
+     "tfesi_s4_T12",
+     "kambin_121726_T12_right",
+     1
+    ],
+    [
+     "tfesi_s4_L1",
+     "kambin_121526_L1_right",
+     1
+    ],
+    [
+     "tfesi_s4_L2",
+     "kambin_121526_L2_right",
+     1
+    ],
+    [
+     "tfesi_s4_L3",
+     "kambin_121526_L3_right",
+     1
+    ]
+   ]
+  },
+  {
+   "key": "fji",
+   "name": "Facet joint injection",
+   "short": "FJI",
+   "colour": [
+    240,
+    112,
+    48
+   ],
+   "dir": "real/FJI",
+   "hero": "fji_s3_L2",
+   "runs": [
+    [
+     "fji_s3_L1",
+     "fji_120826_L1_right",
+     1
+    ],
+    [
+     "fji_s3_L2",
+     "fji_120826_L2_right",
+     1
+    ],
+    [
+     "fji_s3_L3",
+     "fji_120826_L3_right",
+     1
+    ],
+    [
+     "fji_s3_L1left",
+     "fji_121026_L1_left",
+     1
+    ],
+    [
+     "fji_s3_L2left",
+     "fji_121026_L2_left",
+     1
+    ],
+    [
+     "fji_s4_T12",
+     "fji_121626_T12_right",
+     1
+    ],
+    [
+     "fji_s4_L1",
+     "fji_121626_L1_right",
+     0
+    ]
+   ]
+  },
+  {
+   "key": "va",
+   "name": "Transpedicular access",
+   "short": "Transpedicular",
+   "colour": [
+    37,
+    99,
+    235
+   ],
+   "dir": "real/VA",
+   "hero": "va_s2_L3",
+   "runs": [
+    [
+     "va_s1_L1",
+     "spec1_112826_L1_right_selfimprove",
+     0
+    ],
+    [
+     "va_s1_L2",
+     "spec1_112826_L2_right_selfimprove",
+     1
+    ],
+    [
+     "va_s1_L3",
+     "spec1_112826_L3_right_selfimprove",
+     1
+    ],
+    [
+     "va_s1_L4",
+     "spec1_112826_L4_right_selfimprove",
+     1
+    ],
+    [
+     "va_s2_T12",
+     "spec2_112826_T12_right_selfimprove",
+     1
+    ],
+    [
+     "va_s2_L1",
+     "spec2_112426_L1_right_selfimprove",
+     1
+    ],
+    [
+     "va_s2_L2",
+     "spec2_112426_L2_right_selfimprove",
+     1
+    ],
+    [
+     "va_s2_L3",
+     "spec2_112426_L3_right_selfimprove",
+     1
+    ],
+    [
+     "va_s2_L4",
+     "spec2_112826_L4_right_selfimprove",
+     1
+    ]
+   ]
+  }
+ ],
+ "video_root": "/data_vertebroplasty/blanca/agentic_spine_runs/real/videos",
+ "sim_assets": {
+  "loopx_meshes": "/home/blanca/spine_project/loopx_web_sim/custom_assets/loopx/meshes",
+  "human": "/home/blanca/spine_project/agentic_robotic_VA/assets/human/human_prone.npz",
+  "ur5_state": "/home/blanca/Documents/projects/deepdrr_VA_sim/data/UR5/states/right/ur5_right_state1.json",
+  "ur5_meshes": "/home/blanca/spine_project/agentic_robotic_VA/meshes/ur5",
+  "needle_meshes": "/home/blanca/spine_project/agentic_robotic_VA/meshes/needle"
+ },
+ "spine_case": {
+  "meshes": "/nfs/centipede/Blanca/datasets/NMDID_hr/case-103913/TORSO/meshes",
+  "levels": [
+   "T12",
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5"
+  ],
+  "fji": {
+   "line": "/home/blanca/spine_project/agentic_robotic_FJI/assets/annotations/ssm_L1-L5/annotations/case-103913/fji_needle_L3-L4_R.mrk.json",
+   "roi": [
+    "/home/blanca/spine_project/agentic_robotic_FJI/assets/annotations/ssm_L1-L5/annotations/case-103913/vertebrae_L3/inf_facet_R.vtk",
+    "/home/blanca/spine_project/agentic_robotic_FJI/assets/annotations/ssm_L1-L5/annotations/case-103913/vertebrae_L4/sup_facet_R.vtk"
+   ]
+  },
+  "tfesi": {
+   "line": "/home/blanca/spine_project/agentic_robotic_TFESI/assets/annotations/ssm_L1-L5/annotations/case-103913/vertebrae_L3/tfesi_v3_R.mrk.json",
+   "roi": [
+    "/home/blanca/spine_project/agentic_robotic_TFESI/assets/annotations/ssm_L1-L5/annotations/case-103913/vertebrae_L3/safe_target_R.vtk"
+   ]
+  },
+  "va": {
+   "line": "/nfs/centipede/Blanca/SSMs/ssm_L1-L5/annotations/case-103913/vertebrae_L2/transped_R.fcsv",
+   "level": "L2"
+  }
+ },
+ "hi_runs": [
+  "va_s2_T12",
+  "tfesi_s3_L2"
+ ],
+ "literature": [
+  "/home/blanca/spine_project/agentic_robotic_FJI/literature_pdfs",
+  "/home/blanca/spine_project/agentic_robotic_TFESI/literature_pdfs",
+  "/home/blanca/spine_project/agentic_robotic_VA/literature_pdfs"
+ ],
+ "conditions_figure": "self_improvement/paper_figures/latex/real_conditions.png",
+ "reels": {
+  "open": {
+   "video": "IMG_0063.MOV",
+   "run": "va_s2_T12",
+   "crop": [
+    2160,
+    2160,
+    0,
+    560
+   ],
+   "size": [
+    1080,
+    1080
+   ],
+   "ramp": {
+    "window": [
+     1514,
+     1672
+    ],
+    "moves": [
+     [
+      1520.5,
+      1527.5,
+      4
+     ],
+     [
+      1664.2,
+      1666.0,
+      2
+     ]
+    ],
+    "ramp": 14,
+    "seconds": 11.0
+   }
+  },
+  "robots": {
+   "video": "IMG_0063.MOV",
+   "run": "va_s2_T12",
+   "crop": [
+    2160,
+    1215,
+    0,
+    1000
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "segments": [
+    [
+     1520.5,
+     1528.0,
+     1.7
+    ],
+    [
+     1663.8,
+     1666.6,
+     0.8
+    ]
+   ]
+  },
+  "tissue": {
+   "video": "IMG_0119.MOV",
+   "run": "tfesi_s3_L2",
+   "crop": [
+    640,
+    360,
+    295,
+    570
+   ],
+   "size": [
+    960,
+    540
+   ],
+   "sharpen": true,
+   "segments": [
+    [
+     5336.55,
+     5338.05,
+     1
+    ],
+    [
+     5369.05,
+     5370.55,
+     1
+    ],
+    [
+     5546.55,
+     5548.05,
+     1
+    ],
+    [
+     5622.150000000001,
+     5623.650000000001,
+     1
+    ],
+    [
+     6154.05,
+     6155.55,
+     1
+    ],
+    [
+     6193.05,
+     6194.55,
+     1
+    ]
+   ]
+  },
+  "here": {
+   "video": "IMG_0119.MOV",
+   "run": "tfesi_s3_L2",
+   "crop": [
+    1080,
+    1080,
+    0,
+    210
+   ],
+   "size": [
+    1080,
+    1080
+   ],
+   "sharpen": true,
+   "procedure": {
+    "seconds": 13.0
+   }
+  },
+  "still": {
+   "video": "IMG_0063.MOV",
+   "run": "va_s2_T12",
+   "crop": [
+    2160,
+    1215,
+    0,
+    1000
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "segments": [
+    [
+     1425.0,
+     1425.1,
+     1
+    ]
+   ]
+  },
+  "hero": {
+   "video": "IMG_0119.MOV",
+   "run": "tfesi_s3_L2",
+   "crop": [
+    1080,
+    1080,
+    0,
+    210
+   ],
+   "size": [
+    1080,
+    1080
+   ],
+   "sharpen": true,
+   "procedure": {
+    "seconds": 24.0
+   }
+  }
+ },
+ "tissue": {
+  "run": "tfesi_s3_L2",
+  "xrays": [
+   45,
+   51,
+   52,
+   55,
+   63
+  ],
+  "size": [
+   960,
+   540
+  ],
+  "span": 690,
+  "steps": [
+   [
+    1,
+    0.5
+   ],
+   [
+    1,
+    1.0
+   ],
+   [
+    2,
+    1.0
+   ],
+   [
+    3,
+    1.0
+   ],
+   [
+    4,
+    0.5
+   ],
+   [
+    4,
+    1.0
+   ]
+  ],
+  "angle": 19
+ },
+ "conditions": [
+  {
+   "problem": "No vertebra labels",
+   "answer": "finds the sacrum, counts up, names them",
+   "a": "real/TFESI_KAMBIN/kambin_121226_L1_right/images/turn001_1.png",
+   "a_note": "Masks are numbered, not named",
+   "b": "cache:conditions/sacrum.png",
+   "b_note": "Moves the ring down until the sacrum is in view",
+   "c": "cache:conditions/labels.png",
+   "c_note": "Counts up from L5 and names each mask; L1 is the target"
+  },
+  {
+   "problem": "The needle bends in tissue",
+   "answer": "withdraws, re-aims, goes in straight",
+   "a": "cache:conditions/b_top.png",
+   "a_note": "Shaft bowed, tip stalled",
+   "b": "real/TFESI_KAMBIN/kambin_121226_L1_right_bent/images/turn051_0.png",
+   "b_note": "Second pass on a new line: the shaft stays straight"
+  },
+  {
+   "problem": "The robot hides the anatomy",
+   "answer": "changes the view, parks the holder aside",
+   "a": "real/TFESI_KAMBIN/kambin_121526_L3_right/images/turn013_0.png",
+   "a_note": "Oblique view at 40\u00b0: the needle holder sits on the target disc",
+   "b": "real/TFESI_KAMBIN/kambin_121526_L3_right/images/turn014_0.png",
+   "b_note": "Ring to 32\u00b0, holder moved aside: the disc is clear"
+  }
+ ],
+ "harness_tools": "self_improvement/agentic_robotic_VA/bundles/candidates/claude-fable-5-2/20261122_201726_success/tools/va_ext/__init__.py",
+ "condition_labels": [
+  {
+   "src": "real/TFESI_KAMBIN/kambin_121226_L1_right/images/turn004_0.png",
+   "out": "sacrum.png",
+   "labels": [
+    [
+     "L5",
+     560,
+     150,
+     0
+    ],
+    [
+     "Sacrum",
+     560,
+     400,
+     1
+    ]
+   ]
+  },
+  {
+   "src": "real/TFESI_KAMBIN/kambin_121226_L1_right/images/turn004_2.png",
+   "out": "labels.png",
+   "labels": [
+    [
+     "T10",
+     470,
+     75,
+     0
+    ],
+    [
+     "T11",
+     470,
+     170,
+     0
+    ],
+    [
+     "T12",
+     470,
+     268,
+     0
+    ],
+    [
+     "L1  target",
+     470,
+     372,
+     1
+    ],
+    [
+     "L2",
+     480,
+     483,
+     0
+    ],
+    [
+     "L3",
+     490,
+     602,
+     0
+    ],
+    [
+     "L4",
+     470,
+     668,
+     0
+    ]
+   ]
+  }
+ ]
+}
