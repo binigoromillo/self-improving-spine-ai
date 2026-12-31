@@ -59,7 +59,6 @@ h1 i,h2 i,.hero-line i{color:var(--amber)}
 .btn.play::before{content:"";border-left:9px solid var(--amber);border-top:6px solid transparent;border-bottom:6px solid transparent;transition:border-left-color .2s ease}
 .btn.play:hover{background:var(--amber);border-color:var(--amber)}
 .btn.play:hover::before{border-left-color:#fff}
-.btn.soon{border-color:var(--line);color:var(--muted);cursor:default}
 .btn small{font-weight:400;letter-spacing:.06em;opacity:.7}
 
 /* text */
